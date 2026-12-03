@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Easywedding.ng — Your Wedding With Ease</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#FBF8F5',
+              100: '#F5EFE6',
+              200: '#EADBC8',
+              500: '#8B5CF6',
+              700: '#6B21A8',
+              800: '#581C87',
+              900: '#3B0764',
+              950: '#240046'
+            },
+            gold: {
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-cream: #FBF8F5;
+      --plum-dark: #3B0764;
+    }
+    body {
+      background-color: var(--bg-cream);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: #111827;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .fade-in { animation: fadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .blur-mask {
+      filter: blur(5px);
+      user-select: none;
+      pointer-events: none;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between pb-20 md:pb-0 selection:bg-purple-200 selection:text-purple-900">
+
+  <!-- TOP STICKY APP HEADER -->
+  <header id="mainAppHeader" class="sticky top-0 z-40 glass-nav border-b border-amber-900/10 shadow-2xs hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      
+      <!-- LOGO -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchAppTab('explore')">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-brand-900 to-brand-700 flex items-center justify-center text-gold-400 font-extrabold text-xl shadow-md shadow-purple-900/10 ring-2 ring-gold-400/20">
+          E
+        </div>
+        <div>
+          <span class="text-xl font-black tracking-tight text-brand-900 font-serif">Easywedding<span class="text-gold-600">.ng</span></span>
+          <span class="hidden sm:inline-flex ml-2.5 text-[9px] font-extrabold px-2.5 py-0.5 bg-gold-500/10 text-gold-600 rounded-full border border-gold-500/20 tracking-wider">SECURE ESCROW</span>
+        </div>
+      </div>
+
+      <!-- DESKTOP NAVIGATION LINKS -->
+      <nav class="hidden md:flex items-center gap-6 text-xs font-extrabold uppercase tracking-wider text-gray-500">
+        <button onclick="switchAppTab('explore')" id="navExplore" class="hover:text-brand-900 transition text-brand-900 border-b-2 border-brand-900 pb-1">Services</button>
+        <button onclick="switchAppTab('jobs')" id="navJobs" class="hover:text-brand-900 transition pb-1">Job Board</button>
+        <button onclick="switchAppTab('dashboard')" id="navDashboard" class="hover:text-brand-900 transition pb-1">Escrow & Wallet</button>
+        <button onclick="switchAppTab('budget')" id="navBudget" class="hover:text-brand-900 transition pb-1">Planner</button>
+        <button onclick="switchAppTab('subscriptions')" id="navSubscriptions" class="text-gold-600 hover:text-gold-700 transition pb-1 flex items-center gap-1 font-black">
+          <svg class="w-3.5 h-3.5 text-gold-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.2-6.3-4.6-6.3 4.6 2.3-7.2-6-4.6h7.6z"/></svg>
+          <span>Plans</span>
+        </button>
+        <button onclick="switchAppTab('profile')" id="navProfile" class="hover:text-brand-900 transition pb-1 flex items-center gap-1.5 text-brand-900 font-extrabold">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          <span>Profile</span>
+        </button>
+      </nav>
+
+      <!-- USER & ROLE CONTROLS -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- DEMO TIER TOGGLER -->
+        <button onclick="togglePlanState()" id="btnTogglePlan" class="px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-[11px] font-extrabold rounded-xl border border-amber-300/80 bg-amber-50/80 text-amber-900 hover:bg-amber-100 transition shadow-2xs whitespace-nowrap">
+          Status: <span id="lblCurrentPlan" class="underline decoration-gold-500">Free Trial</span>
+        </button>
+
+        <!-- PROFILE DROPDOWN MENU -->
+        <div class="relative">
+          <button onclick="toggleProfileMenu()" class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-brand-100 border border-brand-200/60 flex items-center justify-center text-brand-900 font-black text-xs shadow-2xs hover:bg-brand-200/50 transition">
+            <span id="userAvatarText">AC</span>
+          </button>
+          
+          <div id="profileDropdown" class="hidden absolute right-0 mt-3 w-64 bg-white rounded-3xl shadow-xl border border-gray-100 p-2 z-50 text-xs text-left fade-in">
+            <div class="p-3.5 border-b border-gray-100 space-y-1 bg-brand-50/50 rounded-2xl">
+              <p id="menuUserName" class="font-extrabold text-gray-900 text-sm">Adaeze & Chidi</p>
+              <p id="menuUserRole" class="text-gray-500 font-semibold">Role: Couple (Client)</p>
+              <p id="menuUserPlan" class="text-gold-600 font-extrabold">Tier: Free Account</p>
+              <div id="menuKycBadge" class="pt-1"><span class="text-[9px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-bold">✓ Verified Identity</span></div>
+            </div>
+            <div class="py-1">
+              <button onclick="switchRoleToggle('couple')" class="w-full text-left px-3.5 py-2.5 text-gray-700 hover:bg-brand-50 hover:text-brand-900 rounded-xl font-bold transition">
+                Switch to Couple View
+              </button>
+              <button onclick="switchRoleToggle('vendor')" class="w-full text-left px-3.5 py-2.5 text-gray-700 hover:bg-brand-50 hover:text-brand-900 rounded-xl font-bold transition">
+                Switch to Vendor View
+              </button>
+              <button onclick="switchRoleToggle('admin')" class="w-full text-left px-3.5 py-2.5 text-purple-950 bg-purple-50 hover:bg-purple-100 rounded-xl font-extrabold transition">
+                Switch to Super-Admin View
+              </button>
+            </div>
+            <div class="border-t border-gray-100 my-1"></div>
+            <button onclick="triggerPaywallModal('General Subscription')" class="w-full text-left px-3.5 py-2.5 text-gold-600 hover:bg-amber-50 rounded-xl font-black transition">
+              Upgrade Membership
+            </button>
+            <button onclick="handleSignOut()" class="w-full text-left px-3.5 py-2.5 text-rose-600 hover:bg-rose-50 rounded-xl font-bold transition">
+              Log Out
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. MANDATORY AUTH GATE -->
+  <section id="authGateScreen" class="min-h-screen flex flex-col justify-center items-center px-4 py-12 bg-gradient-to-b from-[#FBF8F5] via-white to-brand-100/40">
+    <div class="w-full max-w-md bg-white p-7 sm:p-9 rounded-3xl border border-amber-900/10 shadow-xl space-y-6 text-center glass-card">
+      
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-gradient-to-tr from-brand-900 to-brand-700 text-gold-400 font-black text-3xl shadow-lg shadow-purple-900/20 ring-4 ring-gold-400/20 mb-1">
+        E
+      </div>
+      
+      <div>
+        <h1 class="text-3xl font-black text-brand-900 tracking-tight font-serif">Easywedding<span class="text-gold-600">.ng</span></h1>
+        <p class="text-[10px] text-gold-600 font-extrabold uppercase tracking-widest mt-1">Nigeria's Premier Escrow Marketplace</p>
+        <p class="text-xs text-gray-600 mt-2 font-medium leading-relaxed">Your wedding with ease. Connect with verified talent, compare fixed-price packages, or post briefs safely protected by milestone escrow.</p>
+      </div>
+
+      <!-- AUTH FORM TAB TOGGLE -->
+      <div class="bg-brand-100/70 p-1 rounded-2xl flex text-xs font-extrabold">
+        <button id="tabAuthSignIn" onclick="setAuthMode('signin')" class="flex-1 py-2.5 rounded-xl bg-brand-900 text-white shadow-sm transition">Sign In</button>
+        <button id="tabAuthSignUp" onclick="setAuthMode('signup')" class="flex-1 py-2.5 rounded-xl text-gray-600 hover:text-brand-900 transition">Register</button>
+      </div>
+
+      <!-- AUTH FORM -->
+      <form onsubmit="handleAuthSubmit(event)" class="space-y-4 text-left">
+        <div id="authRoleContainer" class="hidden space-y-1.5">
+          <label class="block text-[11px] font-extrabold text-gray-700 uppercase tracking-wider">SELECT ACCOUNT TYPE</label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="p-3 border-2 border-brand-100 rounded-2xl flex flex-col items-center gap-1 cursor-pointer text-xs font-extrabold text-gray-700 hover:border-brand-900 has-[:checked]:border-brand-900 has-[:checked]:bg-brand-50 transition">
+              <input type="radio" name="authAccountRole" value="couple" checked class="accent-brand-900">
+              <span>Couple (Client)</span>
+            </label>
+            <label class="p-3 border-2 border-brand-100 rounded-2xl flex flex-col items-center gap-1 cursor-pointer text-xs font-extrabold text-gray-700 hover:border-brand-900 has-[:checked]:border-brand-900 has-[:checked]:bg-brand-50 transition">
+              <input type="radio" name="authAccountRole" value="vendor" class="accent-brand-900">
+              <span>Vendor (Talent)</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="authNameContainer" class="hidden space-y-1">
+          <label class="block text-[11px] font-extrabold text-gray-700 uppercase tracking-wider">FULL NAME OR BRAND</label>
+          <input type="text" id="inputAuthName" placeholder="e.g. Adaeze & Chidi or Royal Decor" class="w-full px-4 py-3 border border-gray-200 rounded-2xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-brand-900/20">
+        </div>
+
+        <div class="space-y-1">
+          <label class="block text-[11px] font-extrabold text-gray-700 uppercase tracking-wider">EMAIL ADDRESS</label>
+          <input type="email" id="inputAuthEmail" required placeholder="name@domain.com" class="w-full px-4 py-3 border border-gray-200 rounded-2xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-brand-900/20">
+        </div>
+
+        <div class="space-y-1">
+          <label class="block text-[11px] font-extrabold text-gray-700 uppercase tracking-wider">PASSWORD</label>
+          <input type="password" id="inputAuthPass" required placeholder="••••••••" class="w-full px-4 py-3 border border-gray-200 rounded-2xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-brand-900/20">
+        </div>
+
+        <button type="submit" id="btnAuthSubmit" class="w-full py-3.5 bg-brand-900 text-white text-xs font-extrabold rounded-2xl hover:bg-brand-950 transition shadow-md shadow-brand-900/10">
+          Sign In to Easywedding
+        </button>
+      </form>
+
+      <!-- INSTANT DEMO PREVIEW ACCESS -->
+      <div class="pt-4 border-t border-gray-100 space-y-2">
+        <p class="text-[10px] font-extrabold text-gray-400 uppercase tracking-widest">Instant Demo Access</p>
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="quickDemoLogin('couple')" class="py-2.5 px-2 bg-brand-50 text-brand-900 hover:bg-brand-100 rounded-xl text-[11px] font-extrabold transition border border-brand-200/50">
+            Couple
+          </button>
+          <button onclick="quickDemoLogin('vendor')" class="py-2.5 px-2 bg-amber-50 text-amber-900 border border-amber-200/60 hover:bg-amber-100 rounded-xl text-[11px] font-extrabold transition">
+            Vendor
+          </button>
+          <button onclick="quickDemoLogin('admin')" class="py-2.5 px-2 bg-brand-900 text-white hover:bg-brand-950 rounded-xl text-[11px] font-extrabold transition">
+            Admin Desk
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 2. MAIN APP SHELL -->
+  <main id="mainAppShell" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- HERO EDITORIAL BANNER -->
+    <section class="bg-gradient-to-r from-brand-950 via-brand-900 to-purple-950 text-white p-7 sm:p-12 rounded-3xl shadow-xl relative overflow-hidden border border-purple-900/40">
+      <div class="absolute -right-10 -bottom-10 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="relative z-10 max-w-2xl space-y-4 text-left">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-gold-500/20 text-gold-400 text-xs font-black rounded-full border border-gold-500/30 uppercase tracking-widest">
+          <svg class="w-3.5 h-3.5 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          TRANSACTION-PROTECTED MARKETPLACE
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight font-serif">
+          Your wedding with ease.
+        </h1>
+        <p class="text-xs sm:text-sm text-purple-100/90 leading-relaxed font-normal">
+          Find local wedding talent, compare thoughtful fixed-price packages, or post your wedding brief for talents to apply. Transaction protected with secure milestone escrow where payment you make is only released when the deal is successful.
+        </p>
+
+        <!-- SEARCH BAR -->
+        <div class="pt-2">
+          <div class="bg-white/10 backdrop-blur-md p-2 rounded-2xl border border-white/20 flex flex-col sm:flex-row gap-2">
+            <input type="text" id="searchKeyword" onkeyup="renderPackages()" placeholder="Search Photographers, Lagos, Decorators, Abuja..." class="flex-1 px-4 py-3 bg-white text-gray-900 rounded-xl text-xs font-medium focus:outline-none placeholder-gray-400">
+            <select id="searchCategory" onchange="renderPackages()" class="px-3.5 py-3 bg-white text-gray-900 rounded-xl text-xs font-bold focus:outline-none">
+              <option value="">All Categories</option>
+              <option value="Photographer">Photographer</option>
+              <option value="Planner">Planner</option>
+              <option value="Decorator">Decorator</option>
+              <option value="Catering">Catering</option>
+              <option value="Makeup/Hair">Makeup & Hair</option>
+            </select>
+            <button onclick="renderPackages()" class="px-6 py-3 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-brand-950 font-black text-xs rounded-xl transition shadow-md">
+              Search Talent
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: EXPLORE SERVICES -->
+    <section id="appTabExplore" class="tab-screen fade-in space-y-6 text-left">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-2xl font-black text-gray-900 tracking-tight font-serif">Featured Packages</h2>
+          <p class="text-xs text-gray-500 font-medium">Fixed-price Nigerian wedding services backed by 25% Deposit & 75% Completion Escrow.</p>
+        </div>
+        <button onclick="triggerProtectedAction('ai_concierge', openAiConcierge)" class="px-4 py-2.5 bg-gold-500 hover:bg-gold-600 text-brand-950 rounded-2xl text-xs font-black transition shadow-sm flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          <span>AI Concierge</span>
+        </button>
+      </div>
+
+      <div id="packageGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Dynamic Packages -->
+      </div>
+    </section>
+
+    <!-- TAB 2: JOB BOARD -->
+    <section id="appTabJobs" class="tab-screen hidden fade-in space-y-6 text-left">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-2xl font-black text-gray-900 tracking-tight font-serif">Live Wedding Briefs</h2>
+          <p class="text-xs text-gray-500 font-medium">Couples seeking specific local talent. Submit custom proposals with milestone splits.</p>
+        </div>
+        <button onclick="triggerProtectedAction('post_job', () => openModal('modalPostJob'))" class="px-4 py-2.5 bg-brand-900 hover:bg-brand-950 text-white rounded-2xl text-xs font-extrabold transition shadow-sm">
+          + Post New Brief
+        </button>
+      </div>
+
+      <div id="jobList" class="space-y-4">
+        <!-- Dynamic Job Briefs -->
+      </div>
+    </section>
+
+    <!-- TAB 3: ESCROW & FINANCIAL WALLET -->
+    <section id="appTabDashboard" class="tab-screen hidden fade-in space-y-6 text-left">
+      
+      <!-- VENDOR FINANCIAL HUB -->
+      <div id="vendorWalletSection" class="bg-gradient-to-br from-brand-950 via-brand-900 to-purple-950 p-5 sm:p-8 rounded-3xl text-white shadow-xl space-y-6 hidden border border-purple-900/40">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-purple-800/60 pb-5">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[9px] font-black px-2.5 py-1 bg-gold-500 text-brand-950 rounded-full uppercase tracking-widest leading-none">NGN VENDOR FINANCIAL HUB</span>
+              <span class="text-[9px] font-black px-2 py-1 bg-purple-800/80 text-purple-200 rounded-full uppercase tracking-wider leading-none">PRO ACCOUNT</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-black tracking-tight text-white font-serif">Simone Okafor Studios</h3>
+          </div>
+          <button onclick="openModal('modalPayout')" class="w-full sm:w-auto px-5 py-3 bg-gold-500 hover:bg-gold-600 text-brand-950 rounded-2xl text-xs font-black transition shadow-md whitespace-nowrap text-center">
+            Withdraw to Bank
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+          <div class="bg-white/10 p-3.5 sm:p-4 rounded-2xl border border-white/10 flex flex-col justify-between space-y-1 min-w-0">
+            <span class="text-[9px] sm:text-[10px] text-purple-200 block uppercase font-extrabold tracking-wider truncate">Available Payout</span>
+            <span class="text-base sm:text-2xl font-black text-[#10B981] truncate">₦262,500</span>
+          </div>
+          <div class="bg-white/10 p-3.5 sm:p-4 rounded-2xl border border-white/10 flex flex-col justify-between space-y-1 min-w-0">
+            <span class="text-[9px] sm:text-[10px] text-purple-200 block uppercase font-extrabold tracking-wider truncate">Held in Escrow</span>
+            <span class="text-base sm:text-2xl font-black text-amber-300 truncate">₦87,500</span>
+          </div>
+          <div class="bg-white/10 p-3.5 sm:p-4 rounded-2xl border border-white/10 flex flex-col justify-between space-y-1 min-w-0">
+            <span class="text-[9px] sm:text-[10px] text-purple-200 block uppercase font-extrabold tracking-wider truncate">Fee Commission</span>
+            <span class="text-base sm:text-2xl font-black text-purple-300 truncate">5% Pro Rate</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUPER-ADMIN ARBITRATION PANEL -->
+      <div id="adminPanelSection" class="bg-amber-50 border-2 border-amber-300/80 p-6 rounded-3xl shadow-sm space-y-4 hidden">
+        <div class="flex justify-between items-center border-b border-amber-200 pb-3">
+          <div>
+            <span class="text-[9px] font-black px-2.5 py-0.5 bg-purple-900 text-amber-300 rounded-full uppercase tracking-widest">SUPER-ADMIN DESK</span>
+            <h3 class="text-lg font-black text-gray-900 mt-1">Escrow Arbitration Vault</h3>
+          </div>
+          <span class="text-xs font-bold text-amber-900">Active Disputes: 1</span>
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl border border-amber-200 space-y-3">
+          <div class="flex justify-between items-start">
+            <div>
+              <h4 class="font-bold text-sm text-gray-900">Contract #BK_2001 (Odette Ferreira Bakers)</h4>
+              <p class="text-xs text-gray-500">Couple: Adaeze & Chidi | Disputed Amount: ₦87,500</p>
+            </div>
+            <span class="px-2 py-0.5 bg-rose-100 text-rose-800 text-[10px] font-black rounded-md">Dispute Under Review</span>
+          </div>
+          <p class="text-xs text-gray-600 bg-gray-50 p-3 rounded-xl border border-gray-100">"Client claims cake design did not match 3-tier floral specifications."</p>
+          <div class="flex gap-2 pt-1">
+            <button onclick="adminResolveDispute('refund')" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold transition">
+              Issue Refund to Couple
+            </button>
+            <button onclick="adminResolveDispute('release')" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition">
+              Release Escrow to Vendor
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ESCROW TRACKER -->
+      <div class="bg-white p-6 rounded-3xl border border-gray-200/80 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span id="dashUserBadge" class="px-3 py-1 bg-brand-100 text-brand-900 text-xs font-black rounded-full">Couple View</span>
+          <h2 id="dashTitle" class="text-2xl font-black text-gray-900 mt-2 font-serif">Escrow & Milestone Tracker</h2>
+          <p class="text-xs text-gray-500 font-medium">Monitor active contracts, release funds upon completion, or open dispute protection.</p>
+        </div>
+        <div class="flex items-center gap-4 text-xs bg-gray-50 p-4 rounded-2xl border border-gray-100">
+          <div>
+            <span class="block text-[9px] text-gray-400 font-black uppercase tracking-wider">TOTAL IN ESCROW</span>
+            <span id="dashEscrowTotal" class="text-lg font-black text-brand-900">₦0</span>
+          </div>
+          <div class="h-8 w-px bg-gray-200"></div>
+          <div>
+            <span class="block text-[9px] text-gray-400 font-black uppercase tracking-wider">RELEASED PAYOUTS</span>
+            <span id="dashReleasedTotal" class="text-lg font-black text-emerald-600">₦0</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="bookingList" class="space-y-6">
+        <!-- Dynamic Bookings -->
+      </div>
+    </section>
+
+    <!-- TAB 4: BUDGET PLANNER TOOL -->
+    <section id="appTabBudget" class="tab-screen hidden fade-in space-y-6 text-left">
+      <div class="bg-white p-6 sm:p-8 rounded-3xl border border-gray-200/80 shadow-xs space-y-6">
+        <div class="flex justify-between items-center border-b border-gray-100 pb-4">
+          <div>
+            <h2 class="text-2xl font-black text-gray-900 font-serif">Couple Budget Allocator</h2>
+            <p class="text-xs text-gray-500 font-medium">Track target budgets against active escrow bookings in Naira (₦).</p>
+          </div>
+          <div class="text-right">
+            <span class="text-[9px] text-gray-400 font-black block uppercase tracking-wider">TOTAL WEDDING TARGET</span>
+            <span class="text-xl font-black text-brand-900">₦5,000,000</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-5 bg-brand-50 rounded-2xl space-y-2 border border-brand-100">
+            <span class="text-xs font-bold text-brand-900">Catering & Cake (25%)</span>
+            <div class="text-xl font-black text-gray-900">₦1,250,000</div>
+            <div class="w-full bg-purple-200 h-2 rounded-full overflow-hidden">
+              <div class="bg-brand-900 h-full w-[28%]"></div>
+            </div>
+            <span class="text-[10px] text-gray-500 block font-medium">Allocated in Escrow: ₦350,000</span>
+          </div>
+
+          <div class="p-5 bg-amber-50 rounded-2xl space-y-2 border border-amber-200/80">
+            <span class="text-xs font-bold text-amber-900">Decor & Venue (30%)</span>
+            <div class="text-xl font-black text-gray-900">₦1,500,000</div>
+            <div class="w-full bg-amber-200 h-2 rounded-full overflow-hidden">
+              <div class="bg-gold-600 h-full w-[80%]"></div>
+            </div>
+            <span class="text-[10px] text-amber-800 block font-medium">Allocated in Escrow: ₦1,200,000</span>
+          </div>
+
+          <div class="p-5 bg-emerald-50 rounded-2xl space-y-2 border border-emerald-200/80">
+            <span class="text-xs font-bold text-emerald-900">Photography & Media (20%)</span>
+            <div class="text-xl font-black text-gray-900">₦1,000,000</div>
+            <div class="w-full bg-emerald-200 h-2 rounded-full overflow-hidden">
+              <div class="bg-emerald-600 h-full w-[65%]"></div>
+            </div>
+            <span class="text-[10px] text-emerald-800 block font-medium">Allocated in Escrow: ₦650,000</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SUBSCRIPTION PLANS -->
+    <section id="appTabSubscriptions" class="tab-screen hidden fade-in space-y-8 text-left">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <h2 class="text-3xl font-extrabold text-gray-900 font-serif">Flexible Subscriptions & Low Platform Fees</h2>
+        <p class="text-xs text-gray-600 font-medium">Save on escrow commission, get priority search placement, and unlock AI concierge planning.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <!-- VENDOR PLAN -->
+        <div class="bg-white p-8 rounded-3xl border-2 border-brand-900 shadow-md relative flex flex-col justify-between">
+          <span class="absolute -top-3 right-8 bg-brand-900 text-white text-[10px] px-3 py-1 rounded-full font-black uppercase tracking-wider">Most Popular Vendor</span>
+          <div>
+            <h3 class="text-xl font-bold text-gray-900 font-serif">Pro Vendor Membership</h3>
+            <p class="text-xs text-gray-500 mt-1">For active Nigerian wedding vendors scaling their bookings.</p>
+            <div class="my-6">
+              <span class="text-4xl font-black text-gray-900">₦15,000</span>
+              <span class="text-gray-500 text-xs"> / month</span>
+            </div>
+            <ul class="space-y-3 text-xs text-gray-600 mb-8 font-medium">
+              <li class="flex items-center gap-2">✓ <strong>5% Escrow Fee</strong> (vs. 10% on Starter Free Plan)</li>
+              <li class="flex items-center gap-2">✓ Verified Vendor Badge on Search & Quotes</li>
+              <li class="flex items-center gap-2">✓ Unlimited Proposal Submissions to Couple Briefs</li>
+              <li class="flex items-center gap-2">✓ Priority Search Placement in Vendor Directory</li>
+            </ul>
+          </div>
+          <button onclick="applySubscriptionPlan('Pro Vendor')" class="w-full py-3.5 bg-brand-900 text-white font-extrabold text-xs rounded-2xl hover:bg-brand-950 transition shadow-md">
+            Upgrade to Pro Vendor
+          </button>
+        </div>
+
+        <!-- COUPLE PLAN -->
+        <div class="bg-white p-8 rounded-3xl border border-gray-200/80 shadow-xs flex flex-col justify-between">
+          <div>
+            <h3 class="text-xl font-bold text-gray-900 font-serif">VIP Couple Pass</h3>
+            <p class="text-xs text-gray-500 mt-1">For couples wanting full AI support & dedicated escrow support.</p>
+            <div class="my-6">
+              <span class="text-4xl font-black text-gray-900">₦5,000</span>
+              <span class="text-gray-500 text-xs"> / month</span>
+            </div>
+            <ul class="space-y-3 text-xs text-gray-600 mb-8 font-medium">
+              <li class="flex items-center gap-2">✓ Unlimited AI Concierge Budget Advice</li>
+              <li class="flex items-center gap-2">✓ Dedicated Escrow Mediation Agent</li>
+              <li class="flex items-center gap-2">✓ Contract & Brief Review Assistance</li>
+            </ul>
+          </div>
+          <button onclick="applySubscriptionPlan('VIP Couple')" class="w-full py-3.5 bg-gold-500 text-brand-950 font-black text-xs rounded-2xl hover:bg-gold-600 transition shadow-md">
+            Get VIP Couple Pass
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: USER PROFILE & ELEMENTS HUB -->
+    <section id="appTabProfile" class="tab-screen hidden fade-in space-y-6 text-left">
+      <!-- PROFILE HEADER CARD -->
+      <div class="bg-white p-6 sm:p-8 rounded-3xl border border-gray-200/80 shadow-xs space-y-6">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-gray-100 pb-6">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-3xl bg-gradient-to-tr from-brand-900 to-brand-700 text-gold-400 font-black text-xl flex items-center justify-center shadow-md ring-4 ring-gold-400/20">
+              <span id="profAvatarText">AC</span>
+            </div>
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <h2 id="profUserName" class="text-xl sm:text-2xl font-black text-gray-900 font-serif">Adaeze & Chidi</h2>
+                <span id="profKycBadge" class="text-[9px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-bold">✓ Verified Identity</span>
+              </div>
+              <p id="profUserEmail" class="text-xs text-gray-500 font-medium">adaeze@example.ng</p>
+              <div class="flex items-center gap-2 pt-1">
+                <span id="profUserRoleBadge" class="text-[10px] font-black px-2.5 py-0.5 bg-brand-100 text-brand-900 rounded-full uppercase">Role: Couple</span>
+                <span id="profUserPlanBadge" class="text-[10px] font-black px-2.5 py-0.5 bg-amber-100 text-amber-900 rounded-full uppercase">Tier: Free Trial</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="flex flex-wrap gap-2 w-full sm:w-auto">
+            <button onclick="triggerPaywallModal('Profile Upgrade')" class="flex-1 sm:flex-none px-4 py-2.5 bg-gold-500 hover:bg-gold-600 text-brand-950 text-xs font-black rounded-xl transition shadow-xs text-center">
+              Upgrade Plan
+            </button>
+            <button onclick="handleSignOut()" class="flex-1 sm:flex-none px-4 py-2.5 bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100 text-xs font-bold rounded-xl transition text-center">
+              Log Out
+            </button>
+          </div>
+        </div>
+
+        <!-- QUICK SWITCH ROLE TOGGLE -->
+        <div class="bg-brand-50/70 p-4 rounded-2xl border border-brand-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+          <div>
+            <span class="font-extrabold text-brand-900">Current Dashboard Perspective</span>
+            <p class="text-[11px] text-gray-600">Switch role view to manage either client briefs or vendor packages.</p>
+          </div>
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <button onclick="switchRoleToggle('couple')" class="flex-1 sm:flex-none px-3.5 py-2 bg-white text-brand-900 border border-brand-200 font-extrabold rounded-xl hover:bg-brand-100 transition shadow-2xs">Couple View</button>
+            <button onclick="switchRoleToggle('vendor')" class="flex-1 sm:flex-none px-3.5 py-2 bg-white text-amber-900 border border-amber-200 font-extrabold rounded-xl hover:bg-amber-50 transition shadow-2xs">Vendor View</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- DYNAMIC USER ELEMENTS (COUPLE VS VENDOR) -->
+      <div id="profCoupleElements" class="space-y-6">
+        <!-- COUPLE DETAILS & BRIEF LIST -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white p-6 rounded-3xl border border-gray-200/80 shadow-xs space-y-4">
+            <div class="flex justify-between items-center border-b border-gray-100 pb-3">
+              <h3 class="font-black text-gray-900 text-base font-serif">Wedding Details</h3>
+              <button onclick="alert('Editing Wedding Info: Updated date and city saved.')" class="text-xs font-bold text-brand-900 hover:underline">Edit Info</button>
+            </div>
+            <div class="space-y-3 text-xs">
+              <div class="flex justify-between py-1 border-b border-gray-50"><span class="text-gray-400 font-medium">Event Date</span><span class="font-bold text-gray-900">November 18, 2026</span></div>
+              <div class="flex justify-between py-1 border-b border-gray-50"><span class="text-gray-400 font-medium">Primary Location</span><span class="font-bold text-gray-900">Calabar & Lagos</span></div>
+              <div class="flex justify-between py-1 border-b border-gray-50"><span class="text-gray-400 font-medium">Target Guests</span><span class="font-bold text-gray-900">250 Guests</span></div>
+              <div class="flex justify-between py-1"><span class="text-gray-400 font-medium">Escrow Protection</span><span class="font-bold text-emerald-600">Active (1 Contract)</span></div>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-3xl border border-gray-200/80 shadow-xs space-y-4">
+            <div class="flex justify-between items-center border-b border-gray-100 pb-3">
+              <h3 class="font-black text-gray-900 text-base font-serif">My Posted Job Briefs</h3>
+              <button onclick="triggerProtectedAction('post_job', () => openModal('modalPostJob'))" class="text-xs font-bold text-brand-900 hover:underline">+ New Brief</button>
+            </div>
+            <div class="space-y-3">
+              <div class="p-3 bg-gray-50 rounded-2xl border border-gray-100 flex justify-between items-center text-xs">
+                <div>
+                  <h4 class="font-bold text-gray-900">Need Full Wedding Planner (Calabar)</h4>
+                  <span class="text-[10px] text-gray-400">Budget: ₦500,000 • 3 Proposals Submitted</span>
+                </div>
+                <span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-extrabold rounded-md">Open</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SAVED VENDORS & PACKAGES -->
+        <div class="bg-white p-6 rounded-3xl border border-gray-200/80 shadow-xs space-y-4">
+          <h3 class="font-black text-gray-900 text-base font-serif border-b border-gray-100 pb-3">Saved Favorite Packages</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div class="p-4 bg-gray-50 rounded-2xl border border-gray-100 flex items-center justify-between">
+              <div>
+                <h4 class="font-bold text-gray-900">Full Cinematic Videography</h4>
+                <p class="text-[10px] text-gray-500">By Dusty Kowalski Films • ₦650,000</p>
+              </div>
+              <button onclick="bookPackage('pkg_1')" class="px-3 py-1.5 bg-brand-900 text-white rounded-xl text-[10px] font-bold">Book</button>
+            </div>
+            <div class="p-4 bg-gray-50 rounded-2xl border border-gray-100 flex items-center justify-between">
+              <div>
+                <h4 class="font-bold text-gray-900">Royal Floral Decor</h4>
+                <p class="text-[10px] text-gray-500">By Bianca Voss Concepts • ₦1,200,000</p>
+              </div>
+              <button onclick="bookPackage('pkg_2')" class="px-3 py-1.5 bg-brand-900 text-white rounded-xl text-[10px] font-bold">Book</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="profVendorElements" class="space-y-6 hidden">
+        <!-- VENDOR PACKAGES & SERVICE CREATION -->
+        <div class="bg-white p-6 rounded-3xl border border-gray-200/80 shadow-xs space-y-4">
+          <div class="flex justify-between items-center border-b border-gray-100 pb-3">
+            <h3 class="font-black text-gray-900 text-base font-serif">My Gigs & Active Packages</h3>
+            <button onclick="alert('Package Creator: Open service builder to list new package.')" class="px-3 py-1.5 bg-brand-900 text-white rounded-xl text-xs font-bold">+ Add New Package</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div class="p-4 bg-gray-50 rounded-2xl border border-gray-100 space-y-2">
+              <div class="flex justify-between items-start">
+                <h4 class="font-bold text-gray-900">Custom 3-Tier Luxury Cake</h4>
+                <span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded">Active</span>
+              </div>
+              <p class="text-gray-500 text-[11px]">Base Price: ₦350,000 | Total Bookings: 4</p>
+              <div class="flex gap-2 pt-1">
+                <button onclick="alert('Editing package details...')" class="text-brand-900 font-bold hover:underline text-[11px]">Edit Listing</button>
+                <button onclick="alert('Listing paused.')" class="text-amber-700 font-bold hover:underline text-[11px]">Pause Listing</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BANK & PAYOUT SETTINGS -->
+        <div class="bg-white p-6 rounded-3xl border border-gray-200/80 shadow-xs space-y-4">
+          <div class="flex justify-between items-center border-b border-gray-100 pb-3">
+            <h3 class="font-black text-gray-900 text-base font-serif">Payout Bank Account (NGN NIP)</h3>
+            <button onclick="openModal('modalPayout')" class="text-xs font-bold text-brand-900 hover:underline">Manage Bank</button>
+          </div>
+          <div class="p-4 bg-purple-50/60 rounded-2xl border border-purple-100 text-xs space-y-1">
+            <div class="flex justify-between"><span class="font-bold text-gray-900">Guaranty Trust Bank (GTBank)</span><span class="text-emerald-700 font-bold">✓ Verified</span></div>
+            <p class="text-gray-500">Account Number: 0123***789 | Account Name: Simone Okafor Studios</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MOBILE BOTTOM APP NAVBAR -->
+  <nav id="mobileBottomBar" class="fixed bottom-0 left-0 right-0 z-40 glass-nav border-t border-gray-200 md:hidden hidden px-2 py-2 flex justify-around items-center text-[10px] font-extrabold text-gray-500 shadow-lg">
+    <button onclick="switchAppTab('explore')" id="mNavExplore" class="flex flex-col items-center gap-1 p-1 text-brand-900">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      <span>Explore</span>
+    </button>
+    <button onclick="switchAppTab('jobs')" id="mNavJobs" class="flex flex-col items-center gap-1 p-1">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      <span>Jobs</span>
+    </button>
+    <button onclick="switchAppTab('dashboard')" id="mNavDashboard" class="flex flex-col items-center gap-1 p-1">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      <span>Escrow</span>
+    </button>
+    <button onclick="switchAppTab('budget')" id="mNavBudget" class="flex flex-col items-center gap-1 p-1">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>
+      <span>Budget</span>
+    </button>
+    <button onclick="switchAppTab('subscriptions')" id="mNavSubscriptions" class="flex flex-col items-center gap-1 p-1 text-gold-600">
+      <svg class="w-4 h-4 text-gold-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.2-6.3-4.6-6.3 4.6 2.3-7.2-6-4.6h7.6z"/></svg>
+      <span>Plans</span>
+    </button>
+    <button onclick="switchAppTab('profile')" id="mNavProfile" class="flex flex-col items-center gap-1 p-1 text-brand-900">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+      <span>Profile</span>
+    </button>
+  </nav>
+
+  <!-- MODAL: PAYWALL -->
+  <div id="modalPaywall" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl relative border border-amber-200/80 fade-in text-left">
+      <button onclick="closeModal('modalPaywall')" class="absolute top-5 right-5 text-gray-400 hover:text-gray-600 text-base font-bold">✕</button>
+
+      <div class="text-center space-y-2">
+        <span class="px-3 py-1 bg-amber-100 text-amber-900 text-[10px] font-black rounded-full uppercase tracking-widest">Subscription Required</span>
+        <h3 class="text-2xl font-black text-gray-900 font-serif">Unlock Full Access</h3>
+        <p id="paywallReasonText" class="text-xs text-gray-600 font-medium">Subscribe to access direct escrow bookings, post custom job proposals, view verified vendor contacts, and unlock AI tools.</p>
+      </div>
+
+      <div class="bg-brand-50 p-5 rounded-2xl border border-brand-100 space-y-2">
+        <h4 class="text-xs font-black text-brand-900 uppercase tracking-wider">Subscribers Receive:</h4>
+        <ul class="text-xs text-gray-700 space-y-2 font-medium">
+          <li class="flex items-center gap-2">✓ <strong>Unblurred Identity:</strong> Reveal full names, phone numbers, and venue cities.</li>
+          <li class="flex items-center gap-2">✓ <strong>Milestone Escrow:</strong> Direct custom payments with dispute protection.</li>
+          <li class="flex items-center gap-2">✓ <strong>AI Assistants:</strong> AI brief enhancers, budget calculators & quote generators.</li>
+        </ul>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button onclick="applySubscriptionPlan('VIP Couple')" class="py-3 px-4 bg-gold-500 hover:bg-gold-600 text-brand-950 rounded-2xl font-black text-xs shadow-md transition text-center">
+          VIP Couple (₦5,000/mo)
+        </button>
+        <button onclick="applySubscriptionPlan('Pro Vendor')" class="py-3 px-4 bg-brand-900 hover:bg-brand-950 text-white rounded-2xl font-black text-xs shadow-md transition text-center">
+          Pro Vendor (₦15,000/mo)
+        </button>
+      </div>
+
+      <div class="text-center pt-2 border-t border-gray-100">
+        <button onclick="togglePlanState(); closeModal('modalPaywall');" class="text-xs font-bold text-gold-600 hover:underline">
+          Or click here to toggle Demo Trial Mode (Free vs VIP/Pro)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: E-SIGNATURE CONTRACT -->
+  <div id="modalEsign" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-4 shadow-2xl fade-in text-left">
+      <div class="flex justify-between items-center border-b border-gray-100 pb-3">
+        <h3 class="text-base font-black text-gray-900">Digital Contract Sign-off</h3>
+        <button onclick="closeModal('modalEsign')" class="text-gray-400 hover:text-gray-600">✕</button>
+      </div>
+      <div class="text-xs space-y-2 bg-gray-50 p-4 rounded-2xl border text-gray-700 font-medium">
+        <p class="font-bold">Terms of Agreement:</p>
+        <p>1. Milestone 1 (25% Deposit) is locked into Easywedding.ng Escrow.</p>
+        <p>2. Funds will only be released to vendor upon couple sign-off.</p>
+        <p>3. Cancellations within 14 days forfeit deposit.</p>
+      </div>
+      <form onsubmit="executeContractSigning(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">TYPE FULL LEGAL NAME TO SIGN</label>
+          <input type="text" id="inputEsignName" required placeholder="e.g. Adaeze Okafor" class="w-full px-4 py-3 border border-gray-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-brand-900">
+        </div>
+        <button type="submit" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-xl text-xs shadow-md">
+          Execute Contract & Fund Escrow
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: BANK PAYOUT -->
+  <div id="modalPayout" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl fade-in text-left">
+      <div class="flex justify-between items-center border-b border-gray-100 pb-3">
+        <h3 class="text-base font-black text-gray-900">Withdraw Payout to Nigerian Bank</h3>
+        <button onclick="closeModal('modalPayout')" class="text-gray-400 hover:text-gray-600">✕</button>
+      </div>
+      <form onsubmit="handlePayoutSubmit(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">SELECT BANK</label>
+          <select class="w-full px-3.5 py-2.5 border rounded-xl text-xs font-medium">
+            <option>GTBank - 0123***789</option>
+            <option>Zenith Bank - 2089***451</option>
+            <option>Kuda Bank - 9012***112</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">AMOUNT TO WITHDRAW (AVAILABLE: ₦262,500)</label>
+          <input type="number" required max="262500" value="262500" class="w-full px-4 py-2 border rounded-xl text-xs font-medium">
+        </div>
+        <button type="submit" class="w-full py-3 bg-brand-900 hover:bg-brand-950 text-white font-black rounded-xl text-xs shadow-md">
+          Transfer Funds Instantly
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: POST JOB BRIEF -->
+  <div id="modalPostJob" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-4 shadow-2xl fade-in text-left">
+      <div class="flex justify-between items-center border-b border-gray-100 pb-3">
+        <h3 class="text-base font-black text-gray-900">Post a Wedding Brief</h3>
+        <button onclick="closeModal('modalPostJob')" class="text-gray-400 hover:text-gray-600">✕</button>
+      </div>
+      <form onsubmit="handlePostJob(event)" class="space-y-4 text-left">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">JOB TITLE</label>
+          <input type="text" id="jobTitle" required placeholder="e.g. Wedding Photographer for 200 Guests in Calabar" class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-brand-900">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">CATEGORY</label>
+            <select id="jobCategory" class="w-full px-3 py-2.5 border border-gray-200 rounded-xl text-xs font-medium focus:outline-none">
+              <option value="Photographer">Photographer</option>
+              <option value="Planner">Planner</option>
+              <option value="Decorator">Decorator</option>
+              <option value="Catering">Catering</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">TARGET BUDGET (₦)</label>
+            <input type="number" id="jobBudget" required placeholder="450000" class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-xs focus:outline-none font-medium">
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between items-center mb-1">
+            <label class="block text-xs font-bold text-gray-700">DETAILED BRIEF</label>
+            <button type="button" onclick="triggerProtectedAction('ai_enhance', enhanceBriefWithAI)" class="text-[11px] text-brand-900 font-black hover:underline flex items-center gap-1">
+              <svg class="w-3.5 h-3.5 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              <span>Enhance with AI</span>
+            </button>
+          </div>
+          <textarea id="jobBrief" rows="4" required placeholder="Describe what you need, style preferences, dates, and venue specs..." class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-xs focus:outline-none font-medium"></textarea>
+        </div>
+        <div class="flex gap-2 justify-end pt-2">
+          <button type="button" onclick="closeModal('modalPostJob')" class="px-4 py-2 text-xs font-semibold text-gray-500 hover:bg-gray-100 rounded-xl">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 bg-brand-900 text-white text-xs font-black rounded-xl hover:bg-brand-950">Publish Brief</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: AI CONCIERGE -->
+  <div id="modalAiConcierge" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl flex flex-col h-[520px] fade-in text-left">
+      <div class="flex justify-between items-center border-b border-gray-100 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="p-2 bg-amber-100 text-amber-900 rounded-lg text-xs font-bold">
+            <svg class="w-4 h-4 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </span>
+          <h3 class="text-sm font-black text-gray-900">Easywedding AI Concierge</h3>
+        </div>
+        <button onclick="closeModal('modalAiConcierge')" class="text-gray-400 hover:text-gray-600">✕</button>
+      </div>
+
+      <div id="aiChatBox" class="flex-1 overflow-y-auto space-y-3 p-3 bg-gray-50 rounded-2xl text-xs no-scrollbar">
+        <div class="bg-white p-3 rounded-2xl shadow-2xs border border-gray-100 text-gray-700 leading-relaxed font-medium">
+          Hello! I'm your Nigerian Wedding Assistant. Ask me budget benchmarks (in ₦), vendor checklist recommendations, or milestone escrow terms.
+        </div>
+      </div>
+
+      <form onsubmit="handleAiQuery(event)" class="flex gap-2">
+        <input type="text" id="aiInput" placeholder="Ask about budgets in Lagos, decor rates..." class="flex-1 px-3.5 py-2.5 border border-gray-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-brand-900">
+        <button type="submit" class="px-4 py-2.5 bg-brand-900 text-white font-black rounded-xl text-xs hover:bg-brand-950">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- APP STATE ENGINE -->
+  <script>
+    const state = {
+      isLoggedIn: false,
+      firebaseUid: null,
+      userRole: 'couple',
+      userPlan: 'Free',
+      userName: 'Adaeze & Chidi',
+      userEmail: 'adaeze@example.ng',
+      selectedPkgForEsign: null,
+      packages: [
+        {
+          id: 'pkg_1',
+          title: 'Full Cinematic Wedding Videography & Drone',
+          vendorName: 'Dusty Kowalski Films',
+          category: 'Videographer',
+          price: 650000,
+          location: 'Lagos & Calabar',
+          phone: '+234 803 123 4567',
+          rating: '4.9 ★',
+          img: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=600&q=80'
+        },
+        {
+          id: 'pkg_2',
+          title: '300-Guest Royal Floral & Lighting Decor',
+          vendorName: 'Bianca Voss Concepts',
+          category: 'Decorator',
+          price: 1200000,
+          location: 'Abuja & Uyo',
+          phone: '+234 802 987 6543',
+          rating: '5.0 ★',
+          img: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=600&q=80'
+        },
+        {
+          id: 'pkg_3',
+          title: 'Bridal Glam + Touchup Session for 5',
+          vendorName: 'Hana Takahashi Makeup',
+          category: 'Makeup/Hair',
+          price: 250000,
+          location: 'Port Harcourt',
+          phone: '+234 811 456 7890',
+          rating: '4.8 ★',
+          img: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=600&q=80'
+        }
+      ],
+      jobs: [
+        {
+          id: 'job_101',
+          title: 'Need Full Wedding Planner for 200 Guests in Calabar',
+          budget: 500000,
+          category: 'Planner',
+          brief: 'Looking for a structured planner to coordinate traditional & church service in November 2026.',
+          coupleName: 'Adaeze & Chidi'
+        }
+      ],
+      bookings: [
+        {
+          id: 'bk_2001',
+          packageTitle: 'Custom 3-Tier Luxury Wedding Cake',
+          vendorName: 'Odette Ferreira Bakers',
+          coupleName: 'Adaeze & Chidi',
+          totalAmount: 350000,
+          depositEscrow: 87500,
+          finalEscrow: 262500,
+          statusDeposit: 'Held in Escrow',
+          statusFinal: 'Unpaid'
+        }
+      ]
+    };
+    window.state = state;
+
+    async function saveUserProfile(changes) {
+      const services = window.firebaseServices;
+      if (!services?.auth?.currentUser || !state.firebaseUid) return;
+      try {
+        await services.setDoc(services.doc(services.db, 'users', state.firebaseUid), {
+          ...changes,
+          updatedAt: services.serverTimestamp()
+        }, { merge: true });
+      } catch (error) {
+        console.error('Firestore profile save failed:', error);
+        alert('Your change could not be saved to Firestore: ' + (error.message || 'Unknown error'));
+      }
+    }
+
+    function isSubscribed() {
+      return state.userPlan === 'VIP Couple' || state.userPlan === 'Pro Vendor';
+    }
+
+    function maskName(fullName) {
+      if (isSubscribed()) return fullName;
+      const parts = fullName.trim().split(' ');
+      if (parts.length >= 2) {
+        return `${parts[0]} ${parts[1][0]}. <span class="text-[9px] text-amber-700 font-extrabold ml-1 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">🔒 Subscribed Only</span>`;
+      }
+      return `${fullName.substring(0, 4)}*** <span class="text-[9px] text-amber-700 font-extrabold ml-1 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">🔒 Subscribed Only</span>`;
+    }
+
+    function maskDetail(text) {
+      if (isSubscribed()) return text;
+      return `<span class="blur-mask">Lagos City Center • +234 800 000 0000</span> <span class="text-[9px] text-amber-700 font-black ml-1">🔒 Locked</span>`;
+    }
+
+    function triggerProtectedAction(actionKey, callback) {
+      if (!isSubscribed()) {
+        const reasons = {
+          'escrow_book': 'Direct milestone escrow bookings are reserved for active members.',
+          'submit_proposal': 'Submitting custom quotes to wedding briefs requires an active Pro Vendor plan.',
+          'post_job': 'Posting custom wedding briefs requires account verification & active plan.',
+          'ai_concierge': 'Unlimited AI Concierge planning requires a VIP Pass.',
+          'ai_enhance': 'AI brief enhancement is available to VIP & Pro subscribers.'
+        };
+        document.getElementById('paywallReasonText').innerText = reasons[actionKey] || 'Subscribe to unlock this feature.';
+        openModal('modalPaywall');
+        return;
+      }
+      callback();
+    }
+
+    function triggerPaywallModal(reason) {
+      document.getElementById('paywallReasonText').innerText = reason || 'Subscribe to access premium features.';
+      openModal('modalPaywall');
+    }
+
+    function applySubscriptionPlan(planName) {
+      state.userPlan = planName;
+      saveUserProfile({ plan: planName });
+      updateHeaderProfileUI();
+      closeModal('modalPaywall');
+      alert(`Success! You have upgraded to the ${planName} plan.`);
+    }
+
+    function togglePlanState() {
+      if (state.userPlan === 'Free Trial' || state.userPlan === 'Free') {
+        state.userPlan = state.userRole === 'vendor' ? 'Pro Vendor' : 'VIP Couple';
+      } else {
+        state.userPlan = 'Free Trial';
+      }
+      saveUserProfile({ plan: state.userPlan });
+      updateHeaderProfileUI();
+      renderPackages();
+      renderJobs();
+    }
+
+    let currentAuthMode = 'signin';
+    function setAuthMode(mode) {
+      currentAuthMode = mode;
+      const tabIn = document.getElementById('tabAuthSignIn');
+      const tabUp = document.getElementById('tabAuthSignUp');
+      const containerRole = document.getElementById('authRoleContainer');
+      const containerName = document.getElementById('authNameContainer');
+      const btnSubmit = document.getElementById('btnAuthSubmit');
+
+      if (mode === 'signin') {
+        tabIn.className = "flex-1 py-2.5 rounded-xl bg-brand-900 text-white shadow-sm transition";
+        tabUp.className = "flex-1 py-2.5 rounded-xl text-gray-600 hover:text-brand-900 transition";
+        containerRole.classList.add('hidden');
+        containerName.classList.add('hidden');
+        btnSubmit.innerText = "Sign In to Easywedding";
+      } else {
+        tabUp.className = "flex-1 py-2.5 rounded-xl bg-brand-900 text-white shadow-sm transition";
+        tabIn.className = "flex-1 py-2.5 rounded-xl text-gray-600 hover:text-brand-900 transition";
+        containerRole.classList.remove('hidden');
+        containerName.classList.remove('hidden');
+        btnSubmit.innerText = "Register Free Account";
+      }
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('inputAuthEmail').value.trim();
+      const password = document.getElementById('inputAuthPass').value;
+      const name = document.getElementById('inputAuthName').value.trim() || email.split('@')[0];
+      const role = document.querySelector('input[name="authAccountRole"]:checked')?.value || 'couple';
+      const button = document.getElementById('btnAuthSubmit');
+      const originalText = button.innerText;
+      button.disabled = true;
+      button.innerText = currentAuthMode === 'signup' ? 'Creating account…' : 'Signing in…';
+
+      try {
+        const services = window.firebaseServices;
+        if (!services) throw new Error('Firebase is still initializing. Please try again in a moment.');
+
+        if (currentAuthMode === 'signup') {
+          const credential = await services.createUserWithEmailAndPassword(services.auth, email, password);
+          if (name) await services.updateProfile(credential.user, { displayName: name });
+          await services.setDoc(services.doc(services.db, 'users', credential.user.uid), {
+            uid: credential.user.uid,
+            email,
+            displayName: name,
+            role,
+            plan: 'Free Trial',
+            createdAt: services.serverTimestamp(),
+            updatedAt: services.serverTimestamp()
+          }, { merge: true });
+        } else {
+          await services.signInWithEmailAndPassword(services.auth, email, password);
+        }
+        // onAuthStateChanged loads the Firestore profile and launches the app.
+      } catch (error) {
+        console.error('Firebase authentication error:', error);
+        alert(error.message || 'Unable to authenticate. Please try again.');
+      } finally {
+        button.disabled = false;
+        button.innerText = originalText;
+      }
+    }
+
+    function quickDemoLogin(role) {
+      state.isLoggedIn = true;
+      state.userRole = role;
+      if (role === 'couple') {
+        state.userName = 'Adaeze & Chidi';
+        state.userEmail = 'adaeze@example.ng';
+      } else if (role === 'vendor') {
+        state.userName = 'Simone Okafor';
+        state.userEmail = 'simone@example.ng';
+      } else {
+        state.userName = 'Super Admin';
+        state.userEmail = 'admin@easywedding.ng';
+      }
+      launchMainApp();
+    }
+
+    async function handleSignOut() {
+      try {
+        if (window.firebaseServices?.auth?.currentUser) {
+          await window.firebaseServices.signOut(window.firebaseServices.auth);
+        } else {
+          state.isLoggedIn = false;
+          document.getElementById('mainAppHeader').classList.add('hidden');
+          document.getElementById('mainAppShell').classList.add('hidden');
+          document.getElementById('mobileBottomBar').classList.add('hidden');
+          document.getElementById('authGateScreen').classList.remove('hidden');
+          closeProfileMenu();
+        }
+      } catch (error) {
+        console.error('Sign-out error:', error);
+        alert(error.message || 'Unable to sign out.');
+      }
+    }
+
+    function launchMainApp() {
+      document.getElementById('authGateScreen').classList.add('hidden');
+      document.getElementById('mainAppHeader').classList.remove('hidden');
+      document.getElementById('mainAppShell').classList.remove('hidden');
+      document.getElementById('mobileBottomBar').classList.remove('hidden');
+      updateHeaderProfileUI();
+      renderPackages();
+      renderJobs();
+      renderBookings();
+    }
+
+    window.launchMainApp = launchMainApp;
+
+    function toggleProfileMenu() {
+      document.getElementById('profileDropdown').classList.toggle('hidden');
+    }
+
+    function closeProfileMenu() {
+      document.getElementById('profileDropdown').classList.add('hidden');
+    }
+
+    function switchRoleToggle(role) {
+      state.userRole = role;
+      saveUserProfile({ role });
+      closeProfileMenu();
+      updateHeaderProfileUI();
+      renderBookings();
+    }
+
+    function updateHeaderProfileUI() {
+      document.getElementById('lblCurrentPlan').innerText = state.userPlan;
+      document.getElementById('menuUserName').innerText = state.userName;
+      document.getElementById('menuUserRole').innerText = `Role: ${state.userRole.toUpperCase()}`;
+      document.getElementById('menuUserPlan').innerText = `Tier: ${state.userPlan}`;
+      document.getElementById('dashUserBadge').innerText = `${state.userRole.toUpperCase()} VIEW (${state.userName})`;
+      document.getElementById('userAvatarText').innerText = state.userName.substring(0, 2).toUpperCase();
+
+      const profAvatar = document.getElementById('profAvatarText');
+      if (profAvatar) profAvatar.innerText = state.userName.substring(0, 2).toUpperCase();
+      const profName = document.getElementById('profUserName');
+      if (profName) profName.innerText = state.userName;
+      const profEmail = document.getElementById('profUserEmail');
+      if (profEmail) profEmail.innerText = state.userEmail;
+      const profRoleBadge = document.getElementById('profUserRoleBadge');
+      if (profRoleBadge) profRoleBadge.innerText = `Role: ${state.userRole.toUpperCase()}`;
+      const profPlanBadge = document.getElementById('profUserPlanBadge');
+      if (profPlanBadge) profPlanBadge.innerText = `Tier: ${state.userPlan}`;
+
+      const coupleElems = document.getElementById('profCoupleElements');
+      const vendorElems = document.getElementById('profVendorElements');
+      if (state.userRole === 'vendor') {
+        if (coupleElems) coupleElems.classList.add('hidden');
+        if (vendorElems) vendorElems.classList.remove('hidden');
+      } else {
+        if (coupleElems) coupleElems.classList.remove('hidden');
+        if (vendorElems) vendorElems.classList.add('hidden');
+      }
+
+      const wallet = document.getElementById('vendorWalletSection');
+      if (state.userRole === 'vendor') wallet.classList.remove('hidden');
+      else wallet.classList.add('hidden');
+
+      const adminDesk = document.getElementById('adminPanelSection');
+      if (state.userRole === 'admin') adminDesk.classList.remove('hidden');
+      else adminDesk.classList.add('hidden');
+    }
+
+    function switchAppTab(tabName) {
+      const tabs = ['explore', 'jobs', 'dashboard', 'budget', 'subscriptions', 'profile'];
+      tabs.forEach(t => {
+        const el = document.getElementById(`appTab${t.charAt(0).toUpperCase() + t.slice(1)}`);
+        if (el) el.classList.add('hidden');
+        
+        const dNav = document.getElementById(`nav${t.charAt(0).toUpperCase() + t.slice(1)}`);
+        if (dNav) dNav.classList.remove('text-brand-900', 'border-b-2', 'border-brand-900');
+
+        const mNav = document.getElementById(`mNav${t.charAt(0).toUpperCase() + t.slice(1)}`);
+        if (mNav) mNav.classList.remove('text-brand-900');
+      });
+
+      document.getElementById(`appTab${tabName.charAt(0).toUpperCase() + tabName.slice(1)}`).classList.remove('hidden');
+      
+      const activeDNav = document.getElementById(`nav${tabName.charAt(0).toUpperCase() + tabName.slice(1)}`);
+      if (activeDNav) activeDNav.classList.add('text-brand-900', 'border-b-2', 'border-brand-900');
+
+      const activeMNav = document.getElementById(`mNav${tabName.charAt(0).toUpperCase() + tabName.slice(1)}`);
+      if (activeMNav) activeMNav.classList.add('text-brand-900');
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function renderPackages() {
+      const grid = document.getElementById('packageGrid');
+      const kw = document.getElementById('searchKeyword').value.toLowerCase();
+      const cat = document.getElementById('searchCategory').value;
+
+      const filtered = state.packages.filter(p => {
+        const matchesKw = p.title.toLowerCase().includes(kw) || p.vendorName.toLowerCase().includes(kw) || p.location.toLowerCase().includes(kw);
+        const matchesCat = !cat || p.category === cat;
+        return matchesKw && matchesCat;
+      });
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="bg-white rounded-3xl overflow-hidden border border-gray-200/80 shadow-xs hover:shadow-md transition flex flex-col justify-between text-left">
+          <div>
+            <div class="relative">
+              <img src="${p.img}" class="w-full h-48 object-cover">
+              <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-bold text-gray-800 shadow-2xs">${p.rating}</span>
+            </div>
+            <div class="p-5 space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="text-[9px] font-black uppercase tracking-wider text-gold-600 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200/60">${p.category}</span>
+                <span class="text-[9px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">✓ Verified Identity</span>
+              </div>
+              <h3 class="font-black text-gray-900 text-base leading-snug font-serif">${p.title}</h3>
+              <p class="text-xs text-gray-600 font-medium">By ${maskName(p.vendorName)}</p>
+              <div class="pt-1 text-xs text-gray-400">Location: ${maskDetail(p.location + ' • ' + p.phone)}</div>
+            </div>
+          </div>
+          <div class="p-5 pt-0 flex justify-between items-center border-t border-gray-100 mt-4">
+            <div>
+              <span class="text-[9px] text-gray-400 font-black block uppercase tracking-wider">FIXED PACKAGE</span>
+              <span class="text-lg font-black text-brand-900">₦${p.price.toLocaleString()}</span>
+            </div>
+            <button onclick="triggerProtectedAction('escrow_book', () => initiateEsignBooking('${p.id}'))" class="px-4 py-2.5 bg-brand-900 text-white text-xs font-black rounded-xl hover:bg-brand-950 transition shadow-2xs">
+              Book via Escrow
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderJobs() {
+      const list = document.getElementById('jobList');
+      list.innerHTML = state.jobs.map(j => `
+        <div class="bg-white p-5 sm:p-6 rounded-3xl border border-gray-200/80 shadow-xs flex flex-col sm:flex-row justify-between sm:items-center gap-4 text-left">
+          <div class="space-y-1.5 max-w-2xl">
+            <span class="px-2.5 py-0.5 bg-amber-100 text-amber-900 text-[9px] font-black rounded-md uppercase tracking-wider">${j.category}</span>
+            <h3 class="font-black text-gray-900 text-base sm:text-lg font-serif">${j.title}</h3>
+            <p class="text-xs sm:text-sm text-gray-600 font-medium leading-relaxed">${j.brief}</p>
+            <span class="text-xs text-gray-400 block pt-1">Posted by ${maskName(j.coupleName)}</span>
+          </div>
+          <div class="sm:text-right space-y-2 shrink-0">
+            <span class="text-base sm:text-lg font-black text-brand-900 block">Budget: ₦${j.budget.toLocaleString()}</span>
+            <button onclick="triggerProtectedAction('submit_proposal', () => applyJob('${j.title}'))" class="w-full sm:w-auto px-4 py-2.5 bg-gold-500 hover:bg-gold-600 text-brand-950 text-xs font-black rounded-xl transition shadow-2xs">
+              Submit Quote
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderBookings() {
+      const container = document.getElementById('bookingList');
+      let totalEscrow = 0;
+      let totalReleased = 0;
+
+      container.innerHTML = state.bookings.map(b => {
+        if (b.statusDeposit === 'Held in Escrow') totalEscrow += b.depositEscrow;
+        if (b.statusFinal === 'Held in Escrow') totalEscrow += b.finalEscrow;
+        if (b.statusDeposit === 'Released') totalReleased += b.depositEscrow;
+        if (b.statusFinal === 'Released') totalReleased += b.finalEscrow;
+
+        return `
+          <div class="bg-white p-5 sm:p-6 rounded-3xl border border-gray-200/80 shadow-xs space-y-4 text-left">
+            <div class="flex justify-between items-start border-b border-gray-100 pb-3">
+              <div>
+                <h3 class="font-black text-gray-900 text-base font-serif">${b.packageTitle}</h3>
+                <p class="text-xs text-gray-500 font-medium">Vendor: ${b.vendorName} | Client: ${b.coupleName}</p>
+              </div>
+              <span class="text-lg font-black text-brand-900">₦${b.totalAmount.toLocaleString()}</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 bg-gray-50 rounded-2xl border border-gray-100 space-y-2">
+                <div class="flex justify-between items-center">
+                  <span class="text-xs font-bold text-gray-700">Milestone 1: 25% Deposit</span>
+                  <span class="text-[9px] font-black px-2 py-0.5 rounded-full ${b.statusDeposit === 'Released' ? 'bg-emerald-100 text-emerald-800' : (b.statusDeposit === 'Held in Escrow' ? 'bg-amber-100 text-amber-800' : 'bg-gray-200 text-gray-700')}">${b.statusDeposit}</span>
+                </div>
+                <div class="text-base font-black text-gray-900">₦${b.depositEscrow.toLocaleString()}</div>
+                ${getMilestoneAction(b.id, 'deposit', b.statusDeposit)}
+              </div>
+
+              <div class="p-4 bg-gray-50 rounded-2xl border border-gray-100 space-y-2">
+                <div class="flex justify-between items-center">
+                  <span class="text-xs font-bold text-gray-700">Milestone 2: 75% Final Payout</span>
+                  <span class="text-[9px] font-black px-2 py-0.5 rounded-full ${b.statusFinal === 'Released' ? 'bg-emerald-100 text-emerald-800' : (b.statusFinal === 'Held in Escrow' ? 'bg-amber-100 text-amber-800' : 'bg-gray-200 text-gray-700')}">${b.statusFinal}</span>
+                </div>
+                <div class="text-base font-black text-gray-900">₦${b.finalEscrow.toLocaleString()}</div>
+                ${getMilestoneAction(b.id, 'final', b.statusFinal)}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('dashEscrowTotal').innerText = `₦${totalEscrow.toLocaleString()}`;
+      document.getElementById('dashReleasedTotal').innerText = `₦${totalReleased.toLocaleString()}`;
+    }
+
+    function getMilestoneAction(bookingId, milestoneKey, status) {
+      if (status === 'Unpaid') {
+        return `<button onclick="fundMilestone('${bookingId}', '${milestoneKey}')" class="w-full py-2 bg-brand-900 text-white text-xs font-black rounded-xl hover:bg-brand-950">Fund into Escrow</button>`;
+      }
+      if (status === 'Held in Escrow') {
+        if (state.userRole === 'couple') {
+          return `<button onclick="releaseMilestone('${bookingId}', '${milestoneKey}')" class="w-full py-2 bg-emerald-600 text-white text-xs font-black rounded-xl hover:bg-emerald-700">Approve & Release Funds</button>`;
+        } else {
+          return `<span class="block text-[11px] text-amber-700 font-bold text-center">Funds held securely. Awaiting couple release.</span>`;
+        }
+      }
+      return `<span class="block text-[11px] text-emerald-700 font-bold text-center">✓ Released to Vendor Payout Account</span>`;
+    }
+
+    function initiateEsignBooking(pkgId) {
+      state.selectedPkgForEsign = state.packages.find(p => p.id === pkgId);
+      openModal('modalEsign');
+    }
+
+    function executeContractSigning(e) {
+      e.preventDefault();
+      const pkg = state.selectedPkgForEsign;
+      if (!pkg) return;
+
+      const dep = pkg.price * 0.25;
+      const fin = pkg.price * 0.75;
+      state.bookings.push({
+        id: 'bk_' + Date.now(),
+        packageTitle: pkg.title,
+        vendorName: pkg.vendorName,
+        coupleName: state.userName,
+        totalAmount: pkg.price,
+        depositEscrow: dep,
+        finalEscrow: fin,
+        statusDeposit: 'Held in Escrow',
+        statusFinal: 'Unpaid'
+      });
+      closeModal('modalEsign');
+      alert(`Contract signed electronically! 25% Deposit (₦${dep.toLocaleString()}) funded into Escrow.`);
+      switchAppTab('dashboard');
+      renderBookings();
+    }
+
+    function fundMilestone(id, key) {
+      const bk = state.bookings.find(b => b.id === id);
+      if (key === 'deposit') bk.statusDeposit = 'Held in Escrow';
+      if (key === 'final') bk.statusFinal = 'Held in Escrow';
+      renderBookings();
+    }
+
+    function releaseMilestone(id, key) {
+      const bk = state.bookings.find(b => b.id === id);
+      const feeRate = state.userPlan === 'Pro Vendor' ? 0.05 : 0.10;
+      const amount = key === 'deposit' ? bk.depositEscrow : bk.finalEscrow;
+      const net = amount * (1 - feeRate);
+
+      if (key === 'deposit') bk.statusDeposit = 'Released';
+      if (key === 'final') bk.statusFinal = 'Released';
+
+      alert(`Milestone funds released! Net ₦${net.toLocaleString()} transferred to vendor account (${feeRate * 100}% fee applied).`);
+      renderBookings();
+    }
+
+    function adminResolveDispute(action) {
+      if (action === 'refund') {
+        alert('Super-Admin Resolution: Full refund of ₦87,500 issued back to Adaeze & Chidi.');
+      } else {
+        alert('Super-Admin Resolution: Escrow funds of ₦87,500 released to Odette Ferreira Bakers.');
+      }
+    }
+
+    function handlePayoutSubmit(e) {
+      e.preventDefault();
+      closeModal('modalPayout');
+      alert('Withdrawal request submitted! ₦262,500 processed via NIP transfer to your bank account.');
+    }
+
+    function handlePostJob(e) {
+      e.preventDefault();
+      const title = document.getElementById('jobTitle').value;
+      const category = document.getElementById('jobCategory').value;
+      const budget = parseInt(document.getElementById('jobBudget').value);
+      const brief = document.getElementById('jobBrief').value;
+
+      state.jobs.unshift({
+        id: 'job_' + Date.now(),
+        title,
+        category,
+        budget,
+        brief,
+        coupleName: state.userName
+      });
+
+      closeModal('modalPostJob');
+      switchAppTab('jobs');
+      renderJobs();
+    }
+
+    async function callEasyweddingAI(prompt, systemInstruction) {
+      const response = await fetch('/api/ai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt, systemInstruction })
+      });
+
+      const raw = await response.text();
+      let data;
+      try { data = raw ? JSON.parse(raw) : {}; }
+      catch { data = { text: raw }; }
+
+      if (!response.ok) {
+        throw new Error(data.error || data.message || `AI request failed (${response.status})`);
+      }
+
+      const result = data.text || data.output || data.response || data.answer ||
+        data.content || data.result ||
+        (Array.isArray(data.choices) ? data.choices[0]?.message?.content : null);
+      if (typeof result === 'string' && result.trim()) return result.trim();
+      if (typeof data === 'string' && data.trim()) return data.trim();
+      throw new Error('The AI endpoint returned no readable answer. Expected a text, output, response, answer, content, or result field.');
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[char]);
+    }
+
+    async function enhanceBriefWithAI() {
+      const input = document.getElementById('jobBrief');
+      const button = document.querySelector('button[onclick*="enhanceBriefWithAI"]');
+      const originalText = button?.innerText || 'Enhance with AI';
+      const currentBrief = input.value.trim();
+      if (!currentBrief) {
+        alert('Please enter your wedding brief before asking AI to enhance it.');
+        return;
+      }
+
+      if (button) {
+        button.disabled = true;
+        button.innerText = 'Enhancing…';
+      }
+      try {
+        const enhanced = await callEasyweddingAI(
+          `Improve this Nigerian wedding service brief. Preserve all facts, dates, location, budget and requirements. Make it clear, specific, professional and easy for vendors to quote. Return only the improved brief.\n\nBRIEF:\n${currentBrief}`,
+          'You are Easywedding.ng’s professional wedding marketplace brief-writing assistant. Do not invent event details, prices, dates, venues, guest counts, or commitments. Ask for no clarification; retain unknown details as unspecified.'
+        );
+        input.value = enhanced;
+      } catch (error) {
+        console.error('AI brief enhancement failed:', error);
+        alert('AI could not enhance the brief: ' + error.message);
+      } finally {
+        if (button) {
+          button.disabled = false;
+          button.innerText = originalText;
+        }
+      }
+    }
+
+    function applyJob(title) {
+      alert(`Quote submitted for "${title}"! Custom milestone schedule attached.`);
+    }
+
+    function openAiConcierge() { openModal('modalAiConcierge'); }
+
+    async function handleAiQuery(e) {
+      e.preventDefault();
+      const input = document.getElementById('aiInput');
+      const box = document.getElementById('aiChatBox');
+      const prompt = input.value.trim();
+      if (!prompt) return;
+
+      box.innerHTML += `<div class="bg-brand-100 p-3 rounded-2xl text-brand-900 font-medium self-end text-right ml-8">${escapeHtml(prompt)}</div>`;
+      input.value = '';
+      const pending = document.createElement('div');
+      pending.className = 'bg-white p-3 rounded-2xl shadow-2xs border border-gray-100 text-gray-500 leading-relaxed mr-8 font-medium';
+      pending.textContent = 'Easywedding AI is thinking…';
+      box.appendChild(pending);
+      box.scrollTop = box.scrollHeight;
+
+      try {
+        const answer = await callEasyweddingAI(
+          prompt,
+          'You are Easywedding.ng’s Nigerian wedding planning concierge. Give practical, clear advice relevant to weddings in Nigeria. Use Nigerian naira (₦) when discussing costs. Be transparent when prices vary by city, date, guest count, or vendor. Explain the prototype’s 25% deposit and 75% completion escrow model only as the marketplace’s stated model; do not claim that real funds are held or protected unless confirmed by the platform.'
+        );
+        pending.className = 'bg-white p-3 rounded-2xl shadow-2xs border border-gray-100 text-gray-700 leading-relaxed mr-8 font-medium whitespace-pre-wrap';
+        pending.textContent = answer;
+      } catch (error) {
+        console.error('AI Concierge request failed:', error);
+        pending.className = 'bg-rose-50 p-3 rounded-2xl border border-rose-100 text-rose-700 leading-relaxed mr-8 font-medium';
+        pending.textContent = 'Sorry, the AI request failed: ' + error.message;
+      }
+      box.scrollTop = box.scrollHeight;
+    }  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import {
+      getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+      signOut, onAuthStateChanged, updateProfile
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import {
+      getFirestore, doc, setDoc, getDoc, onSnapshot, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCNBpx1PdDs3TM-ChmbYSEtSwc4C6FFONY",
+      authDomain: "easyweddingng-bc0bd.firebaseapp.com",
+      projectId: "easyweddingng-bc0bd",
+      storageBucket: "easyweddingng-bc0bd.firebasestorage.app",
+      messagingSenderId: "808006536065",
+      appId: "1:808006536065:web:70659663b1edaf13337680"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    let profileUnsubscribe = null;
+
+    window.firebaseServices = {
+      auth, db, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+      signOut, updateProfile, doc, setDoc, getDoc, onSnapshot, serverTimestamp
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+      if (profileUnsubscribe) {
+        profileUnsubscribe();
+        profileUnsubscribe = null;
+      }
+
+      if (!user) {
+        if (window.state) {
+          window.state.isLoggedIn = false;
+          document.getElementById('mainAppHeader')?.classList.add('hidden');
+          document.getElementById('mainAppShell')?.classList.add('hidden');
+          document.getElementById('mobileBottomBar')?.classList.add('hidden');
+          document.getElementById('authGateScreen')?.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const profileRef = doc(db, "users", user.uid);
+      try {
+        const profileSnap = await getDoc(profileRef);
+        if (!profileSnap.exists()) {
+          await setDoc(profileRef, {
+            uid: user.uid,
+            email: user.email || "",
+            displayName: user.displayName || (user.email || "User").split("@")[0],
+            role: "couple",
+            plan: "Free Trial",
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          }, { merge: true });
+        }
+
+        profileUnsubscribe = onSnapshot(profileRef, (snap) => {
+          if (!snap.exists() || !window.state) return;
+          const profile = snap.data();
+          window.state.isLoggedIn = true;
+          window.state.firebaseUid = user.uid;
+          window.state.userEmail = user.email || profile.email || "";
+          window.state.userName = profile.displayName || user.displayName || window.state.userEmail.split("@")[0];
+          window.state.userRole = ["couple", "vendor", "admin"].includes(profile.role) ? profile.role : "couple";
+          window.state.userPlan = profile.plan || "Free Trial";
+          window.launchMainApp?.();
+        }, (error) => {
+          console.error("Firestore profile listener:", error);
+          alert("Your account is signed in, but the profile could not be synced from Firestore. Check your Firestore security rules.");
+          window.launchMainApp?.();
+        });
+      } catch (error) {
+        console.error("Firebase profile initialization:", error);
+        alert("Signed in, but Firestore profile setup failed: " + (error.message || "Unknown error"));
+      }
+    });
+  </script>
+
+</body>
+</html>
