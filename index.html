@@ -73,7 +73,7 @@
 <body class="min-h-screen flex flex-col justify-between pb-20 md:pb-0 selection:bg-purple-200 selection:text-purple-900">
 
   <!-- TOP STICKY APP HEADER -->
-  <header id="mainAppHeader" class="sticky top-0 z-40 glass-nav border-b border-amber-900/10 shadow-2xs hidden">
+  <header id="mainAppHeader" class="sticky top-0 z-40 glass-nav border-b border-amber-900/10 shadow-2xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       
       <!-- LOGO -->
@@ -106,12 +106,19 @@
       <!-- USER & ROLE CONTROLS -->
       <div class="flex items-center gap-2 sm:gap-3">
         <!-- DEMO TIER TOGGLER -->
-        <button onclick="togglePlanState()" id="btnTogglePlan" class="px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-[11px] font-extrabold rounded-xl border border-amber-300/80 bg-amber-50/80 text-amber-900 hover:bg-amber-100 transition shadow-2xs whitespace-nowrap">
+        <button onclick="togglePlanState()" id="btnTogglePlan" class="hidden px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-[11px] font-extrabold rounded-xl border border-amber-300/80 bg-amber-50/80 text-amber-900 hover:bg-amber-100 transition shadow-2xs whitespace-nowrap">
           Status: <span id="lblCurrentPlan" class="underline decoration-gold-500">Free Trial</span>
         </button>
 
+        <div id="guestAuthControls" class="flex items-center gap-2">
+          <button onclick="openAuthModal('signin')" class="px-3 py-2 text-[11px] font-extrabold text-brand-900 border border-brand-200 rounded-xl hover:bg-brand-50">Sign In</button>
+          <button onclick="openAuthModal('signup')" class="px-3 py-2 text-[11px] font-extrabold text-white bg-brand-900 rounded-xl hover:bg-brand-950">Register</button>
+        </div>
+        <div id="signedInHeaderControls" class="hidden items-center gap-2">
+          <span id="headerRoleBadge" class="hidden inline-flex px-2.5 py-1 rounded-full bg-brand-50 text-brand-900 border border-brand-100 text-[9px] font-black uppercase">Couple</span>
+        </div>
         <!-- PROFILE DROPDOWN MENU -->
-        <div class="relative">
+        <div id="profileDropdownWrap" class="relative hidden">
           <button onclick="toggleProfileMenu()" class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-brand-100 border border-brand-200/60 flex items-center justify-center text-brand-900 font-black text-xs shadow-2xs hover:bg-brand-200/50 transition">
             <span id="userAvatarText">AC</span>
           </button>
@@ -147,10 +154,11 @@
     </div>
   </header>
 
-  <!-- 1. MANDATORY AUTH GATE -->
-  <section id="authGateScreen" class="min-h-screen flex flex-col justify-center items-center px-4 py-12 bg-gradient-to-b from-[#FBF8F5] via-white to-brand-100/40">
-    <div class="w-full max-w-md bg-white p-7 sm:p-9 rounded-3xl border border-amber-900/10 shadow-xl space-y-6 text-center glass-card">
+  <!-- REUSABLE SIGN IN / CREATE ACCOUNT MODAL -->
+  <section id="modalAuth" class="fixed inset-0 z-[70] hidden overflow-y-auto bg-slate-950/65 backdrop-blur-sm flex items-center justify-center px-4 py-6">
+    <div class="relative w-full max-w-md bg-white p-6 sm:p-8 rounded-3xl border border-amber-900/10 shadow-2xl space-y-5 text-center glass-card my-auto">
       
+      <button type="button" onclick="closeModal('modalAuth')" aria-label="Close authentication" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold">✕</button>
       <div class="inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-gradient-to-tr from-brand-900 to-brand-700 text-gold-400 font-black text-3xl shadow-lg shadow-purple-900/20 ring-4 ring-gold-400/20 mb-1">
         E
       </div>
@@ -164,38 +172,42 @@
       <!-- AUTH FORM TAB TOGGLE -->
       <div class="bg-brand-100/70 p-1 rounded-2xl flex text-xs font-extrabold">
         <button id="tabAuthSignIn" onclick="setAuthMode('signin')" class="flex-1 py-2.5 rounded-xl bg-brand-900 text-white shadow-sm transition">Sign In</button>
-        <button id="tabAuthSignUp" onclick="setAuthMode('signup')" class="flex-1 py-2.5 rounded-xl text-gray-600 hover:text-brand-900 transition">Register</button>
+        <button id="tabAuthSignUp" onclick="setAuthMode('signup')" class="flex-1 py-2.5 rounded-xl text-gray-600 hover:text-brand-900 transition">Create Account</button>
       </div>
 
+      <div id="authErrorMessage" role="alert" aria-live="polite" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-left text-xs font-semibold text-rose-700"></div>
+      <div id="authSuccessMessage" role="status" aria-live="polite" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-left text-xs font-semibold text-emerald-700"></div>
       <!-- AUTH FORM -->
       <form onsubmit="handleAuthSubmit(event)" class="space-y-4 text-left">
         <div id="authRoleContainer" class="hidden space-y-1.5">
-          <label class="block text-[11px] font-extrabold text-gray-700 uppercase tracking-wider">SELECT ACCOUNT TYPE</label>
+          <label class="block text-[11px] font-extrabold text-gray-700 uppercase tracking-wider">I AM JOINING AS</label>
           <div class="grid grid-cols-2 gap-3">
             <label class="p-3 border-2 border-brand-100 rounded-2xl flex flex-col items-center gap-1 cursor-pointer text-xs font-extrabold text-gray-700 hover:border-brand-900 has-[:checked]:border-brand-900 has-[:checked]:bg-brand-50 transition">
-              <input type="radio" name="authAccountRole" value="couple" checked class="accent-brand-900">
-              <span>Couple (Client)</span>
+              <input type="radio" name="authAccountRole" value="couple" checked required class="accent-brand-900">
+              <span>I am planning my wedding</span>
+              <span class="text-[10px] text-gray-500 font-semibold">Couple</span>
             </label>
             <label class="p-3 border-2 border-brand-100 rounded-2xl flex flex-col items-center gap-1 cursor-pointer text-xs font-extrabold text-gray-700 hover:border-brand-900 has-[:checked]:border-brand-900 has-[:checked]:bg-brand-50 transition">
-              <input type="radio" name="authAccountRole" value="vendor" class="accent-brand-900">
-              <span>Vendor (Talent)</span>
+              <input type="radio" name="authAccountRole" value="vendor" required class="accent-brand-900">
+              <span>I offer wedding services</span>
+              <span class="text-[10px] text-gray-500 font-semibold">Vendor</span>
             </label>
           </div>
         </div>
 
         <div id="authNameContainer" class="hidden space-y-1">
-          <label class="block text-[11px] font-extrabold text-gray-700 uppercase tracking-wider">FULL NAME OR BRAND</label>
-          <input type="text" id="inputAuthName" placeholder="e.g. Adaeze & Chidi or Royal Decor" class="w-full px-4 py-3 border border-gray-200 rounded-2xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-brand-900/20">
+          <label class="block text-[11px] font-extrabold text-gray-700 uppercase tracking-wider">FULL NAME</label>
+          <input type="text" id="inputAuthName" autocomplete="name" placeholder="Enter your full name" class="w-full px-4 py-3 border border-gray-200 rounded-2xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-brand-900/20">
         </div>
 
         <div class="space-y-1">
           <label class="block text-[11px] font-extrabold text-gray-700 uppercase tracking-wider">EMAIL ADDRESS</label>
-          <input type="email" id="inputAuthEmail" required placeholder="name@domain.com" class="w-full px-4 py-3 border border-gray-200 rounded-2xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-brand-900/20">
+          <input type="email" id="inputAuthEmail" required autocomplete="email" placeholder="name@domain.com" class="w-full px-4 py-3 border border-gray-200 rounded-2xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-brand-900/20">
         </div>
 
         <div class="space-y-1">
           <label class="block text-[11px] font-extrabold text-gray-700 uppercase tracking-wider">PASSWORD</label>
-          <input type="password" id="inputAuthPass" required placeholder="••••••••" class="w-full px-4 py-3 border border-gray-200 rounded-2xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-brand-900/20">
+          <input type="password" id="inputAuthPass" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters" class="w-full px-4 py-3 border border-gray-200 rounded-2xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-brand-900/20">
         </div>
 
         <button type="submit" id="btnAuthSubmit" class="w-full py-3.5 bg-brand-900 text-white text-xs font-extrabold rounded-2xl hover:bg-brand-950 transition shadow-md shadow-brand-900/10">
@@ -223,7 +235,7 @@
   </section>
 
   <!-- 2. MAIN APP SHELL -->
-  <main id="mainAppShell" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+  <main id="mainAppShell" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
 
     <!-- HERO EDITORIAL BANNER -->
     <section class="bg-gradient-to-r from-brand-950 via-brand-900 to-purple-950 text-white p-7 sm:p-12 rounded-3xl shadow-xl relative overflow-hidden border border-purple-900/40">
@@ -483,6 +495,16 @@
 
     <!-- TAB 6: USER PROFILE & ELEMENTS HUB -->
     <section id="appTabProfile" class="tab-screen hidden fade-in space-y-6 text-left">
+      <div id="profileGuestPrompt" class="hidden bg-white p-7 sm:p-9 rounded-3xl border border-brand-100 shadow-sm text-center space-y-4">
+        <div class="mx-auto w-14 h-14 rounded-2xl bg-brand-50 text-brand-900 flex items-center justify-center text-2xl">♙</div>
+        <h2 class="text-2xl font-black text-brand-900 font-serif">Your Easywedding account</h2>
+        <p class="text-sm text-gray-600 max-w-md mx-auto">Sign in to manage your wedding plans, service listings, job briefs and escrow activity. Create a free account to get started.</p>
+        <div class="flex flex-col sm:flex-row justify-center gap-2">
+          <button onclick="openAuthModal('signin')" class="px-5 py-3 bg-brand-900 text-white rounded-xl text-xs font-black">Sign In</button>
+          <button onclick="openAuthModal('signup')" class="px-5 py-3 bg-brand-50 text-brand-900 border border-brand-200 rounded-xl text-xs font-black">Create Account</button>
+        </div>
+      </div>
+      <div id="profileSignedInContent">
       <!-- PROFILE HEADER CARD -->
       <div class="bg-white p-6 sm:p-8 rounded-3xl border border-gray-200/80 shadow-xs space-y-6">
         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-gray-100 pb-6">
@@ -616,12 +638,13 @@
           </div>
         </div>
       </div>
+      </div>
     </section>
 
   </main>
 
   <!-- MOBILE BOTTOM APP NAVBAR -->
-  <nav id="mobileBottomBar" class="fixed bottom-0 left-0 right-0 z-40 glass-nav border-t border-gray-200 md:hidden hidden px-2 py-2 flex justify-around items-center text-[10px] font-extrabold text-gray-500 shadow-lg">
+  <nav id="mobileBottomBar" class="fixed bottom-0 left-0 right-0 z-40 glass-nav border-t border-gray-200 md:hidden px-2 py-2 flex justify-around items-center text-[10px] font-extrabold text-gray-500 shadow-lg">
     <button onclick="switchAppTab('explore')" id="mNavExplore" class="flex flex-col items-center gap-1 p-1 text-brand-900">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
       <span>Explore</span>
@@ -878,13 +901,20 @@
       ]
     };
     window.state = state;
+    window.updateHeaderProfileUI = updateHeaderProfileUI;
+    window.showAuthMessage = showAuthMessage;
+    window.openAuthModal = openAuthModal;
 
     async function saveUserProfile(changes) {
       const services = window.firebaseServices;
       if (!services?.auth?.currentUser || !state.firebaseUid) return;
       try {
+        const profileChanges = { ...changes };
+        if (Object.prototype.hasOwnProperty.call(profileChanges, 'plan')) {
+          profileChanges.subscriptionTier = profileChanges.plan;
+        }
         await services.setDoc(services.doc(services.db, 'users', state.firebaseUid), {
-          ...changes,
+          ...profileChanges,
           updatedAt: services.serverTimestamp()
         }, { merge: true });
       } catch (error) {
@@ -912,6 +942,7 @@
     }
 
     function triggerProtectedAction(actionKey, callback) {
+      if (!state.isLoggedIn) { openAuthModal('signup'); return; }
       if (!isSubscribed()) {
         const reasons = {
           'escrow_book': 'Direct milestone escrow bookings are reserved for active members.',
@@ -953,63 +984,89 @@
     }
 
     let currentAuthMode = 'signin';
+
+    function showAuthMessage(type, message) {
+      const errorBox = document.getElementById('authErrorMessage');
+      const successBox = document.getElementById('authSuccessMessage');
+      [errorBox, successBox].forEach(box => {
+        if (box) { box.textContent = ''; box.classList.add('hidden'); }
+      });
+      const target = type === 'success' ? successBox : type === 'error' ? errorBox : null;
+      if (target) { target.textContent = message; target.classList.remove('hidden'); }
+    }
+
+    function openAuthModal(mode = 'signin') {
+      setAuthMode(mode);
+      openModal('modalAuth');
+      document.getElementById('inputAuthEmail')?.focus();
+    }
+
     function setAuthMode(mode) {
-      currentAuthMode = mode;
+      currentAuthMode = mode === 'signup' ? 'signup' : 'signin';
+      const isSignup = currentAuthMode === 'signup';
       const tabIn = document.getElementById('tabAuthSignIn');
       const tabUp = document.getElementById('tabAuthSignUp');
-      const containerRole = document.getElementById('authRoleContainer');
-      const containerName = document.getElementById('authNameContainer');
-      const btnSubmit = document.getElementById('btnAuthSubmit');
-
-      if (mode === 'signin') {
-        tabIn.className = "flex-1 py-2.5 rounded-xl bg-brand-900 text-white shadow-sm transition";
-        tabUp.className = "flex-1 py-2.5 rounded-xl text-gray-600 hover:text-brand-900 transition";
-        containerRole.classList.add('hidden');
-        containerName.classList.add('hidden');
-        btnSubmit.innerText = "Sign In to Easywedding";
-      } else {
-        tabUp.className = "flex-1 py-2.5 rounded-xl bg-brand-900 text-white shadow-sm transition";
-        tabIn.className = "flex-1 py-2.5 rounded-xl text-gray-600 hover:text-brand-900 transition";
-        containerRole.classList.remove('hidden');
-        containerName.classList.remove('hidden');
-        btnSubmit.innerText = "Register Free Account";
-      }
+      const roleContainer = document.getElementById('authRoleContainer');
+      const nameContainer = document.getElementById('authNameContainer');
+      const nameInput = document.getElementById('inputAuthName');
+      const passInput = document.getElementById('inputAuthPass');
+      const submit = document.getElementById('btnAuthSubmit');
+      tabIn.className = isSignup ? 'flex-1 py-2.5 rounded-xl text-gray-600 hover:text-brand-900 transition' : 'flex-1 py-2.5 rounded-xl bg-brand-900 text-white shadow-sm transition';
+      tabUp.className = isSignup ? 'flex-1 py-2.5 rounded-xl bg-brand-900 text-white shadow-sm transition' : 'flex-1 py-2.5 rounded-xl text-gray-600 hover:text-brand-900 transition';
+      roleContainer.classList.toggle('hidden', !isSignup);
+      nameContainer.classList.toggle('hidden', !isSignup);
+      nameInput.required = isSignup;
+      passInput.autocomplete = isSignup ? 'new-password' : 'current-password';
+      submit.innerText = isSignup ? 'Create Free Account' : 'Sign In to Easywedding';
+      showAuthMessage('clear', '');
     }
 
     async function handleAuthSubmit(e) {
       e.preventDefault();
       const email = document.getElementById('inputAuthEmail').value.trim();
       const password = document.getElementById('inputAuthPass').value;
-      const name = document.getElementById('inputAuthName').value.trim() || email.split('@')[0];
-      const role = document.querySelector('input[name="authAccountRole"]:checked')?.value || 'couple';
+      const name = document.getElementById('inputAuthName').value.trim();
+      const role = document.querySelector('input[name="authAccountRole"]:checked')?.value;
       const button = document.getElementById('btnAuthSubmit');
       const originalText = button.innerText;
+      if (currentAuthMode === 'signup' && (!name || !['couple', 'vendor'].includes(role))) {
+        showAuthMessage('error', 'Please enter your full name and choose Couple or Vendor.');
+        return;
+      }
       button.disabled = true;
       button.innerText = currentAuthMode === 'signup' ? 'Creating account…' : 'Signing in…';
-
+      showAuthMessage('clear', '');
       try {
         const services = window.firebaseServices;
         if (!services) throw new Error('Firebase is still initializing. Please try again in a moment.');
-
         if (currentAuthMode === 'signup') {
           const credential = await services.createUserWithEmailAndPassword(services.auth, email, password);
-          if (name) await services.updateProfile(credential.user, { displayName: name });
+          await services.updateProfile(credential.user, { displayName: name });
           await services.setDoc(services.doc(services.db, 'users', credential.user.uid), {
             uid: credential.user.uid,
+            name,
             email,
-            displayName: name,
             role,
-            plan: 'Free Trial',
             createdAt: services.serverTimestamp(),
-            updatedAt: services.serverTimestamp()
-          }, { merge: true });
+            subscriptionTier: 'Free',
+            displayName: name,
+            plan: 'Free'
+          });
+          showAuthMessage('success', 'Your account has been created. Welcome to Easywedding.ng!');
         } else {
-          await services.signInWithEmailAndPassword(services.auth, email, password);
+          const credential = await services.signInWithEmailAndPassword(services.auth, email, password);
+          const profileSnap = await services.getDoc(services.doc(services.db, 'users', credential.user.uid));
+          if (!profileSnap.exists()) throw new Error('Your account profile is missing. Please contact support.');
+          showAuthMessage('success', 'Signed in successfully. Loading your dashboard…');
         }
-        // onAuthStateChanged loads the Firestore profile and launches the app.
       } catch (error) {
         console.error('Firebase authentication error:', error);
-        alert(error.message || 'Unable to authenticate. Please try again.');
+        const message = error.code === 'auth/email-already-in-use'
+          ? 'An account already exists with this email. Please sign in instead.'
+          : error.code === 'auth/invalid-credential' || error.code === 'auth/wrong-password'
+            ? 'Email or password is incorrect. Please try again.'
+            : error.message || 'Unable to authenticate. Please try again.';
+        showAuthMessage('error', message);
       } finally {
         button.disabled = false;
         button.innerText = originalText;
@@ -1018,30 +1075,23 @@
 
     function quickDemoLogin(role) {
       state.isLoggedIn = true;
+      state.firebaseUid = null;
       state.userRole = role;
-      if (role === 'couple') {
-        state.userName = 'Adaeze & Chidi';
-        state.userEmail = 'adaeze@example.ng';
-      } else if (role === 'vendor') {
-        state.userName = 'Simone Okafor';
-        state.userEmail = 'simone@example.ng';
-      } else {
-        state.userName = 'Super Admin';
-        state.userEmail = 'admin@easywedding.ng';
-      }
+      if (role === 'couple') { state.userName = 'Adaeze & Chidi'; state.userEmail = 'adaeze@example.ng'; }
+      else if (role === 'vendor') { state.userName = 'Simone Okafor'; state.userEmail = 'simone@example.ng'; }
+      else { state.userName = 'Super Admin'; state.userEmail = 'admin@easywedding.ng'; }
+      closeModal('modalAuth');
       launchMainApp();
     }
 
     async function handleSignOut() {
       try {
-        if (window.firebaseServices?.auth?.currentUser) {
-          await window.firebaseServices.signOut(window.firebaseServices.auth);
-        } else {
+        const services = window.firebaseServices;
+        if (services?.auth?.currentUser) await services.signOut(services.auth);
+        else {
           state.isLoggedIn = false;
-          document.getElementById('mainAppHeader').classList.add('hidden');
-          document.getElementById('mainAppShell').classList.add('hidden');
-          document.getElementById('mobileBottomBar').classList.add('hidden');
-          document.getElementById('authGateScreen').classList.remove('hidden');
+          state.firebaseUid = null;
+          updateHeaderProfileUI();
           closeProfileMenu();
         }
       } catch (error) {
@@ -1051,7 +1101,7 @@
     }
 
     function launchMainApp() {
-      document.getElementById('authGateScreen').classList.add('hidden');
+      closeModal('modalAuth');
       document.getElementById('mainAppHeader').classList.remove('hidden');
       document.getElementById('mainAppShell').classList.remove('hidden');
       document.getElementById('mobileBottomBar').classList.remove('hidden');
@@ -1080,6 +1130,21 @@
     }
 
     function updateHeaderProfileUI() {
+      const loggedIn = !!state.isLoggedIn;
+      const guestControls = document.getElementById('guestAuthControls');
+      const signedControls = document.getElementById('signedInHeaderControls');
+      const dropdownWrap = document.getElementById('profileDropdownWrap');
+      const planToggle = document.getElementById('btnTogglePlan');
+      const guestPrompt = document.getElementById('profileGuestPrompt');
+      const signedProfile = document.getElementById('profileSignedInContent');
+      if (guestControls) guestControls.classList.toggle('hidden', loggedIn);
+      if (signedControls) { signedControls.classList.toggle('hidden', !loggedIn); signedControls.classList.toggle('flex', loggedIn); }
+      if (dropdownWrap) dropdownWrap.classList.toggle('hidden', !loggedIn);
+      if (planToggle) planToggle.classList.toggle('hidden', !loggedIn);
+      if (guestPrompt) guestPrompt.classList.toggle('hidden', loggedIn);
+      if (signedProfile) signedProfile.classList.toggle('hidden', !loggedIn);
+      const roleBadge = document.getElementById('headerRoleBadge');
+      if (roleBadge) { roleBadge.innerText = state.userRole === 'vendor' ? 'Vendor' : state.userRole === 'admin' ? 'Admin' : 'Couple'; roleBadge.classList.toggle('hidden', !loggedIn); }
       document.getElementById('lblCurrentPlan').innerText = state.userPlan;
       document.getElementById('menuUserName').innerText = state.userName;
       document.getElementById('menuUserRole').innerText = `Role: ${state.userRole.toUpperCase()}`;
@@ -1272,6 +1337,7 @@
 
     function executeContractSigning(e) {
       e.preventDefault();
+      if (!state.isLoggedIn) { openAuthModal('signup'); return; }
       const pkg = state.selectedPkgForEsign;
       if (!pkg) return;
 
@@ -1302,6 +1368,7 @@
     }
 
     function releaseMilestone(id, key) {
+      if (!state.isLoggedIn) { openAuthModal('signin'); return; }
       const bk = state.bookings.find(b => b.id === id);
       const feeRate = state.userPlan === 'Pro Vendor' ? 0.05 : 0.10;
       const amount = key === 'deposit' ? bk.depositEscrow : bk.finalEscrow;
@@ -1330,6 +1397,7 @@
 
     function handlePostJob(e) {
       e.preventDefault();
+      if (!state.isLoggedIn) { openAuthModal('signup'); return; }
       const title = document.getElementById('jobTitle').value;
       const category = document.getElementById('jobCategory').value;
       const budget = parseInt(document.getElementById('jobBudget').value);
@@ -1443,13 +1511,8 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-    import {
-      getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-      signOut, onAuthStateChanged, updateProfile
-    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-    import {
-      getFirestore, doc, setDoc, getDoc, onSnapshot, serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCNBpx1PdDs3TM-ChmbYSEtSwc4C6FFONY",
@@ -1465,61 +1528,54 @@
     const db = getFirestore(app);
     let profileUnsubscribe = null;
 
-    window.firebaseServices = {
-      auth, db, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-      signOut, updateProfile, doc, setDoc, getDoc, onSnapshot, serverTimestamp
-    };
+    window.firebaseServices = { auth, db, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile, doc, setDoc, getDoc, onSnapshot, serverTimestamp };
 
     onAuthStateChanged(auth, async (user) => {
-      if (profileUnsubscribe) {
-        profileUnsubscribe();
-        profileUnsubscribe = null;
-      }
-
+      if (profileUnsubscribe) { profileUnsubscribe(); profileUnsubscribe = null; }
       if (!user) {
         if (window.state) {
           window.state.isLoggedIn = false;
-          document.getElementById('mainAppHeader')?.classList.add('hidden');
-          document.getElementById('mainAppShell')?.classList.add('hidden');
-          document.getElementById('mobileBottomBar')?.classList.add('hidden');
-          document.getElementById('authGateScreen')?.classList.remove('hidden');
+          window.state.firebaseUid = null;
+          document.getElementById('modalAuth')?.classList.add('hidden');
+          document.getElementById('mainAppHeader')?.classList.remove('hidden');
+          document.getElementById('mainAppShell')?.classList.remove('hidden');
+          document.getElementById('mobileBottomBar')?.classList.remove('hidden');
+          window.updateHeaderProfileUI?.();
         }
         return;
       }
 
-      const profileRef = doc(db, "users", user.uid);
+      const profileRef = doc(db, 'users', user.uid);
       try {
-        const profileSnap = await getDoc(profileRef);
+        let profileSnap = await getDoc(profileRef);
         if (!profileSnap.exists()) {
+          const fallbackName = user.displayName || (user.email || 'User').split('@')[0];
           await setDoc(profileRef, {
-            uid: user.uid,
-            email: user.email || "",
-            displayName: user.displayName || (user.email || "User").split("@")[0],
-            role: "couple",
-            plan: "Free Trial",
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp()
-          }, { merge: true });
+            uid: user.uid, name: fallbackName, email: user.email || '', role: 'couple',
+            createdAt: serverTimestamp(), subscriptionTier: 'Free', displayName: fallbackName, plan: 'Free'
+          });
+          profileSnap = await getDoc(profileRef);
         }
-
         profileUnsubscribe = onSnapshot(profileRef, (snap) => {
           if (!snap.exists() || !window.state) return;
           const profile = snap.data();
           window.state.isLoggedIn = true;
           window.state.firebaseUid = user.uid;
-          window.state.userEmail = user.email || profile.email || "";
-          window.state.userName = profile.displayName || user.displayName || window.state.userEmail.split("@")[0];
-          window.state.userRole = ["couple", "vendor", "admin"].includes(profile.role) ? profile.role : "couple";
-          window.state.userPlan = profile.plan || "Free Trial";
+          window.state.userEmail = user.email || profile.email || '';
+          window.state.userName = profile.name || profile.displayName || user.displayName || window.state.userEmail.split('@')[0];
+          window.state.userRole = ['couple', 'vendor', 'admin'].includes(profile.role) ? profile.role : 'couple';
+          window.state.userPlan = profile.subscriptionTier || profile.plan || 'Free';
           window.launchMainApp?.();
+          window.updateHeaderProfileUI?.();
         }, (error) => {
-          console.error("Firestore profile listener:", error);
-          alert("Your account is signed in, but the profile could not be synced from Firestore. Check your Firestore security rules.");
-          window.launchMainApp?.();
+          console.error('Firestore profile listener:', error);
+          window.showAuthMessage?.('error', 'You are signed in, but your profile could not be synced. Please check Firestore security rules.');
+          window.openAuthModal?.('signin');
         });
       } catch (error) {
-        console.error("Firebase profile initialization:", error);
-        alert("Signed in, but Firestore profile setup failed: " + (error.message || "Unknown error"));
+        console.error('Firebase profile initialization:', error);
+        window.showAuthMessage?.('error', 'Your account is signed in, but profile setup failed: ' + (error.message || 'Unknown error'));
+        window.openAuthModal?.('signin');
       }
     });
   </script>
