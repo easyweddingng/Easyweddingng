@@ -1,3 +1,4 @@
+// api/ai.js - Vercel Serverless Function
 module.exports = async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -8,7 +9,7 @@ module.exports = async (req, res) => {
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return res.status(500).json({ error: 'GEMINI_API_KEY missing in Vercel Environment Variables.' });
+    return res.status(500).json({ error: 'GEMINI_API_KEY is not configured in Vercel Environment Variables.' });
   }
 
   const { prompt, systemInstruction } = req.body || {};
@@ -19,18 +20,20 @@ module.exports = async (req, res) => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        contents: [{ parts: [{ text: (systemInstruction ? systemInstruction + "\n\n" : "") + prompt }] }]
+        contents: [{
+          parts: [{ text: (systemInstruction ? systemInstruction + "\n\n" : "") + prompt }]
+        }]
       })
     });
 
     const data = await response.json();
     if (!response.ok) {
-      throw new Error(data.error?.message || `HTTP ${response.status}`);
+      throw new Error(data.error?.message || `API Error HTTP ${response.status}`);
     }
 
     const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'No response generated.';
     return res.status(200).json({ reply });
   } catch (err) {
-    return res.status(500).json({ error: err.message || 'AI request failed' });
-  }
+    return res.status(500).json({ error: err.message || 'Server error processing AI request' });
+   }
 };
